@@ -1,0 +1,3 @@
+# All test files share one emulator instance and clear its data between tests,
+# so files must not run in parallel.
+concurrency: 1

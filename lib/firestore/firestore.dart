@@ -1,16 +1,12 @@
 import 'package:firedart/auth/firebase_auth.dart';
+import 'package:firedart/emulator.dart';
 import 'package:firedart/firestore/application_default_authenticator.dart';
 import 'package:firedart/firestore/token_authenticator.dart';
 
 import 'firestore_gateway.dart';
 import 'models.dart';
 
-class Emulator {
-  Emulator(this.host, this.port);
-
-  final String host;
-  final int port;
-}
+export 'package:firedart/emulator.dart';
 
 class Firestore {
   /* Singleton interface */
@@ -27,9 +23,10 @@ class Firestore {
     }
     final RequestAuthenticator? authenticator;
     if (useApplicationDefaultAuth) {
-      authenticator = ApplicationDefaultAuthenticator(
-        useEmulator: emulator != null,
-      ).authenticate;
+      authenticator =
+          ApplicationDefaultAuthenticator(
+            useEmulator: emulator != null,
+          ).authenticate;
     } else {
       FirebaseAuth? auth;
       try {
@@ -54,7 +51,8 @@ class Firestore {
   static Firestore get instance {
     if (!initialized) {
       throw Exception(
-          "Firestore hasn't been initialized. Please call Firestore.initialize() before using it.");
+        "Firestore hasn't been initialized. Please call Firestore.initialize() before using it.",
+      );
     }
     return _instance!;
   }
@@ -67,13 +65,13 @@ class Firestore {
     String? databaseId,
     RequestAuthenticator? authenticator,
     Emulator? emulator,
-  })  : _gateway = FirestoreGateway(
-          projectId,
-          databaseId: databaseId,
-          authenticator: authenticator,
-          emulator: emulator,
-        ),
-        assert(projectId.isNotEmpty);
+  }) : _gateway = FirestoreGateway(
+         projectId,
+         databaseId: databaseId,
+         authenticator: authenticator,
+         emulator: emulator,
+       ),
+       assert(projectId.isNotEmpty);
 
   Reference reference(String path) => Reference.create(_gateway, path);
 

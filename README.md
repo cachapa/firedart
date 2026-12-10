@@ -47,8 +47,13 @@ await firebaseAuth.signIn(email, password);
 var user = await firebaseAuth.getUser();
 ```
 
-Further usage examples can be found in the [integration tests](https://github.com/cachapa/firedart/blob/master/test/firebase_auth_test.dart).
+Further usage examples can be found in the [integration tests](test/firebase_auth_test.dart).
 
+### Auth emulator
+Pass an `Emulator` to talk to the [Firebase Auth emulator](https://firebase.google.com/docs/emulator-suite) instead of Google's servers:
+``` dart
+FirebaseAuth.initialize(apiKey, VolatileStore(), emulator: Emulator('127.0.0.1', 9099));
+```
 ### Authentication providers
 
 * Anonymous
@@ -86,7 +91,7 @@ var map = await firestore.collection("users").get();
 var users = UserCollection.fromMap(map);
 ```
 
-Further usage examples can be found in the [integration tests](https://github.com/cachapa/firedart/blob/master/test/firestore_test.dart).
+Further usage examples can be found in the [integration tests](test/firestore_test.dart).
 
 ### Limitations
 
@@ -119,3 +124,15 @@ var firebaseAuth = FirebaseAuth(apiKey, await PreferencesStore(), httpClient: cl
 ## Securing Tokens
 
 If you're running your code in an environment that requires securing access tokens, you can extend `TokenStore` to persist data in a secure maner, e.g. by encrypting the data or storing it in an external vault. Example implementations can be found in [token_store.dart](https://github.com/cachapa/firedart/blob/master/lib/auth/token_store.dart).
+
+## Testing
+The tests run against the Firebase Emulator Suite (Auth and Firestore), so no Firebase project, API key or credentials are needed. They use the `demo-firedart` project id, which the emulators never forward to a real project.
+
+Requirements: Java 11+ and Node.js. [firebase-tools](https://firebase.google.com/docs/cli) is used through `npx` if it isn't installed.
+``` sh
+tool/test.sh                              # whole suite
+tool/test.sh test/firestore_stream_test.dart   # one file
+```
+This wraps `firebase emulators:exec --only auth,firestore --project demo-firedart "dart test"`; the ports are set in `firebase.json` (Auth 9099, Firestore 8080). Test files share one emulator instance and run one at a time (`dart_test.yaml`).
+
+`test/live/` holds tests that need a real Firebase project. They are skipped unless `GOOGLE_APPLICATION_CREDENTIALS` and `FIREBASE_PROJECT_ID` are set.

@@ -22,7 +22,7 @@ Firedart uses the official Dart guidelines to ensure consistent code style. Plea
 
 #### Implement tests
 
-If the project includes tests please make sure your contribution doesn't break them. When adding new functionality it is usually good practice to also include explicit tests for it.
+If the project includes tests please make sure your contribution doesn't break them. Tests run against the Firebase emulators with `tool/test.sh` (needs Java and Node.js, see the Testing section of the README). When adding new functionality it is usually good practice to also include explicit tests for it.
 
 #### Limit the change surface in your PR
 
