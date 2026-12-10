@@ -63,13 +63,13 @@ class UserClient extends http.BaseClient {
 
   @override
   Future<http.StreamedResponse> send(http.BaseRequest request) async {
-    var body = (request as http.Request).bodyFields;
+    var body = json.decode((request as http.Request).body);
     request = http.Request(request.method, request.url)
       ..headers.addAll({
         ...request.headers,
-        'content-type': 'application/x-www-form-urlencoded'
+        'content-type': 'application/json',
       })
-      ..bodyFields = {...body, 'idToken': await tokenProvider.idToken};
+      ..body = json.encode({...body, 'idToken': await tokenProvider.idToken});
     return client.send(request);
   }
 }

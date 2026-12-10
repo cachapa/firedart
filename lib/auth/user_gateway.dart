@@ -47,11 +47,11 @@ class UserGateway {
 
   Future<Map<String, dynamic>> _post<T>(String method, Map<String, String> body,
       {Map<String, String>? headers}) async {
-        var requestUrl = '$_baseUrl/v1/accounts:$method';
+    var requestUrl = '$_baseUrl/v1/accounts:$method';
 
     var response = await _client.post(
       Uri.parse(requestUrl),
-      body: body,
+      body: json.encode(body),
       headers: headers,
     );
 

@@ -27,7 +27,7 @@ class AuthGateway {
           .then(User.fromMap);
 
   Future<void> signInWithCustomToken(String token) => _auth(
-      'signInWithCustomToken', {'token': token, 'returnSecureToken': 'true'});
+      'signInWithCustomToken', {'token': token, 'returnSecureToken': true});
 
   Future<User> signInAnonymously() => _auth('signUp', {}).then(User.fromMap);
 
@@ -37,10 +37,10 @@ class AuthGateway {
       });
 
   Future<Map<String, dynamic>> _auth(
-      String method, Map<String, String> payload) async {
+      String method, Map<String, dynamic> payload) async {
     final body = {
       ...payload,
-      'returnSecureToken': 'true',
+      'returnSecureToken': true,
     };
 
     final map = await _post(method, body);
@@ -50,12 +50,13 @@ class AuthGateway {
   }
 
   Future<Map<String, dynamic>> _post(
-      String method, Map<String, String> body) async {
-        final requestUrl = '$_baseUrl/v1/accounts:$method';
+      String method, Map<String, dynamic> body) async {
+    final requestUrl = '$_baseUrl/v1/accounts:$method';
 
     final response = await client.post(
       Uri.parse(requestUrl),
-      body: body,
+      headers: {'content-type': 'application/json'},
+      body: json.encode(body),
     );
 
     if (response.statusCode != 200) {
