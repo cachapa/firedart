@@ -3,6 +3,7 @@ import 'dart:convert';
 
 import 'package:firedart/auth/client.dart';
 import 'package:firedart/auth/token_store.dart';
+import 'package:firedart/emulator.dart';
 
 import 'exceptions.dart';
 
@@ -14,8 +15,13 @@ class TokenProvider {
 
   final StreamController<bool> _signInStateStreamController;
 
-  TokenProvider(this.client, this._tokenStore)
-      : _signInStateStreamController = StreamController<bool>();
+    final String _refreshUrl;
+
+  TokenProvider(this.client, this._tokenStore, {Emulator? emulator})
+      : _signInStateStreamController = StreamController<bool>(),
+        _refreshUrl = emulator == null
+            ? 'https://securetoken.googleapis.com/v1/token'
+            : 'http://${emulator.host}:${emulator.port}/securetoken.googleapis.com/v1/token';
 
   String? get userId => _tokenStore.userId;
 
@@ -53,7 +59,7 @@ class TokenProvider {
 
   Future _refresh() async {
     var response = await client.post(
-      Uri.parse('https://securetoken.googleapis.com/v1/token'),
+      Uri.parse(_refreshUrl),
       body: {
         'grant_type': 'refresh_token',
         'refresh_token': _tokenStore.refreshToken,
