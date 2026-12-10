@@ -1,15 +1,15 @@
 name: firedart
 description: A dart-native implementation of the Firebase Auth and Firestore SDKs.
-version: 0.9.8
+version: 0.10.0
 homepage: https://github.com/cachapa/firedart
 
 environment:
-  sdk: '>=2.18.0 <4.0.0'
+  sdk: '^3.7.0'
 
 dependencies:
   http: '>=0.13.0 <2.0.0'
-  grpc: ^3.2.4
-  protobuf: ^3.1.0
+  grpc: ^5.2.1
+  protobuf: ^6.1.0
   fixnum: ^1.1.0
 
 dev_dependencies:
@@ -17,4 +17,4 @@ dev_dependencies:
   test: any
 
   # Create custom auth token for testing
-  firebase_admin: ^0.2.0
+  firebase_admin: ^0.5.0
