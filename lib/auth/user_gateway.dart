@@ -2,12 +2,19 @@ import 'dart:convert';
 
 import 'package:firedart/auth/client.dart';
 import 'package:firedart/auth/token_provider.dart';
+import 'package:firedart/emulator.dart';
 
 class UserGateway {
   final UserClient _client;
 
-  UserGateway(KeyClient client, TokenProvider tokenProvider)
-      : _client = UserClient(client, tokenProvider);
+    final String _baseUrl;
+
+  UserGateway(KeyClient client, TokenProvider tokenProvider,
+      {Emulator? emulator})
+      : _client = UserClient(client, tokenProvider),
+        _baseUrl = emulator == null
+            ? 'https://identitytoolkit.googleapis.com'
+            : 'http://${emulator.host}:${emulator.port}/identitytoolkit.googleapis.com';
 
   Future<void> requestEmailVerification({String? langCode}) => _post(
         'sendOobCode',
@@ -40,8 +47,7 @@ class UserGateway {
 
   Future<Map<String, dynamic>> _post<T>(String method, Map<String, String> body,
       {Map<String, String>? headers}) async {
-    var requestUrl =
-        'https://identitytoolkit.googleapis.com/v1/accounts:$method';
+        var requestUrl = '$_baseUrl/v1/accounts:$method';
 
     var response = await _client.post(
       Uri.parse(requestUrl),

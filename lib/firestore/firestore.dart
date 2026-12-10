@@ -1,16 +1,14 @@
 import 'package:firedart/auth/firebase_auth.dart';
+import 'package:firedart/emulator.dart';
 import 'package:firedart/firestore/application_default_authenticator.dart';
 import 'package:firedart/firestore/token_authenticator.dart';
 
 import 'firestore_gateway.dart';
 import 'models.dart';
 
-class Emulator {
-  Emulator(this.host, this.port);
+export 'package:firedart/emulator.dart';
 
-  final String host;
-  final int port;
-}
+
 
 class Firestore {
   /* Singleton interface */

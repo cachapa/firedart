@@ -2,6 +2,7 @@ import 'dart:convert';
 
 import 'package:firedart/auth/client.dart';
 import 'package:firedart/auth/token_provider.dart';
+import 'package:firedart/emulator.dart';
 
 import 'exceptions.dart';
 import 'user_gateway.dart';
@@ -10,7 +11,12 @@ class AuthGateway {
   final KeyClient client;
   final TokenProvider tokenProvider;
 
-  AuthGateway(this.client, this.tokenProvider);
+    final String _baseUrl;
+
+  AuthGateway(this.client, this.tokenProvider, {Emulator? emulator})
+      : _baseUrl = emulator == null
+            ? 'https://identitytoolkit.googleapis.com'
+            : 'http://${emulator.host}:${emulator.port}/identitytoolkit.googleapis.com';
 
   Future<User> signUp(String email, String password) =>
       _auth('signUp', {'email': email, 'password': password})
@@ -45,8 +51,7 @@ class AuthGateway {
 
   Future<Map<String, dynamic>> _post(
       String method, Map<String, String> body) async {
-    final requestUrl =
-        'https://identitytoolkit.googleapis.com/v1/accounts:$method';
+        final requestUrl = '$_baseUrl/v1/accounts:$method';
 
     final response = await client.post(
       Uri.parse(requestUrl),
