@@ -1,3 +1,8 @@
+## 0.10.0
+- Update to grpc 5 and protobuf 6 (requires Dart SDK 3.7+)
+- Regenerate Firestore RPC stubs from current googleapis protos using protoc_plugin 25.1.0
+- Use well-known types from package:protobuf instead of bundled copies
+- Update dev dependency firebase_admin to ^0.5.0
 ## 0.9.8
 - Add retry functionality to Firestore streams (fum36205)
 - Regenerate RPC stubs (fum36205)

@@ -158,7 +158,7 @@ class FirestoreGateway {
 
   void _setupClient({Emulator? emulator}) {
     final callOptions = _authenticator != null
-        ? CallOptions(providers: [_authenticator!])
+        ? CallOptions(providers: [_authenticator])
         : null;
     _listenStreamCache.clear();
     _channel = emulator == null

@@ -1,13 +1,15 @@
+// This is a generated file - do not edit.
 //
-//  Generated code. Do not modify.
-//  source: google/firestore/v1/firestore.proto
-//
-// @dart = 2.12
+// Generated from google/firestore/v1/firestore.proto.
+
+// @dart = 3.3
 
 // ignore_for_file: annotate_overrides, camel_case_types, comment_references
-// ignore_for_file: constant_identifier_names, library_prefixes
-// ignore_for_file: non_constant_identifier_names, prefer_final_fields
-// ignore_for_file: unnecessary_import, unnecessary_this, unused_import
+// ignore_for_file: constant_identifier_names
+// ignore_for_file: curly_braces_in_flow_control_structures
+// ignore_for_file: deprecated_member_use_from_same_package, library_prefixes
+// ignore_for_file: non_constant_identifier_names, prefer_relative_imports
+// ignore_for_file: unused_import
 
 import 'dart:convert' as $convert;
 import 'dart:core' as $core;
@@ -36,6 +38,15 @@ const GetDocumentRequest$json = {
       '9': 0,
       '10': 'readTime'
     },
+    {
+      '1': 'request_options',
+      '3': 10,
+      '4': 1,
+      '5': 11,
+      '6': '.google.firestore.v1.RequestOptions',
+      '8': {},
+      '10': 'requestOptions'
+    },
   ],
   '8': [
     {'1': 'consistency_selector'},
@@ -44,10 +55,12 @@ const GetDocumentRequest$json = {
 
 /// Descriptor for `GetDocumentRequest`. Decode as a `google.protobuf.DescriptorProto`.
 final $typed_data.Uint8List getDocumentRequestDescriptor = $convert.base64Decode(
-    'ChJHZXREb2N1bWVudFJlcXVlc3QSFwoEbmFtZRgBIAEoCUID4EECUgRuYW1lEjUKBG1hc2sYAi'
-    'ABKAsyIS5nb29nbGUuZmlyZXN0b3JlLnYxLkRvY3VtZW50TWFza1IEbWFzaxIiCgt0cmFuc2Fj'
-    'dGlvbhgDIAEoDEgAUgt0cmFuc2FjdGlvbhI5CglyZWFkX3RpbWUYBSABKAsyGi5nb29nbGUucH'
-    'JvdG9idWYuVGltZXN0YW1wSABSCHJlYWRUaW1lQhYKFGNvbnNpc3RlbmN5X3NlbGVjdG9y');
+    'ChJHZXREb2N1bWVudFJlcXVlc3QSGAoEbmFtZRgBIAEoCUIE4kEBAlIEbmFtZRI1CgRtYXNrGA'
+    'IgASgLMiEuZ29vZ2xlLmZpcmVzdG9yZS52MS5Eb2N1bWVudE1hc2tSBG1hc2sSIgoLdHJhbnNh'
+    'Y3Rpb24YAyABKAxIAFILdHJhbnNhY3Rpb24SOQoJcmVhZF90aW1lGAUgASgLMhouZ29vZ2xlLn'
+    'Byb3RvYnVmLlRpbWVzdGFtcEgAUghyZWFkVGltZRJSCg9yZXF1ZXN0X29wdGlvbnMYCiABKAsy'
+    'Iy5nb29nbGUuZmlyZXN0b3JlLnYxLlJlcXVlc3RPcHRpb25zQgTiQQEBUg5yZXF1ZXN0T3B0aW'
+    '9uc0IWChRjb25zaXN0ZW5jeV9zZWxlY3Rvcg==');
 
 @$core.Deprecated('Use listDocumentsRequestDescriptor instead')
 const ListDocumentsRequest$json = {
@@ -85,6 +98,15 @@ const ListDocumentsRequest$json = {
       '10': 'readTime'
     },
     {'1': 'show_missing', '3': 12, '4': 1, '5': 8, '10': 'showMissing'},
+    {
+      '1': 'request_options',
+      '3': 13,
+      '4': 1,
+      '5': 11,
+      '6': '.google.firestore.v1.RequestOptions',
+      '8': {},
+      '10': 'requestOptions'
+    },
   ],
   '8': [
     {'1': 'consistency_selector'},
@@ -93,14 +115,16 @@ const ListDocumentsRequest$json = {
 
 /// Descriptor for `ListDocumentsRequest`. Decode as a `google.protobuf.DescriptorProto`.
 final $typed_data.Uint8List listDocumentsRequestDescriptor = $convert.base64Decode(
-    'ChRMaXN0RG9jdW1lbnRzUmVxdWVzdBIbCgZwYXJlbnQYASABKAlCA+BBAlIGcGFyZW50EigKDW'
-    'NvbGxlY3Rpb25faWQYAiABKAlCA+BBAVIMY29sbGVjdGlvbklkEiAKCXBhZ2Vfc2l6ZRgDIAEo'
-    'BUID4EEBUghwYWdlU2l6ZRIiCgpwYWdlX3Rva2VuGAQgASgJQgPgQQFSCXBhZ2VUb2tlbhIeCg'
-    'hvcmRlcl9ieRgGIAEoCUID4EEBUgdvcmRlckJ5EjoKBG1hc2sYByABKAsyIS5nb29nbGUuZmly'
-    'ZXN0b3JlLnYxLkRvY3VtZW50TWFza0ID4EEBUgRtYXNrEiIKC3RyYW5zYWN0aW9uGAggASgMSA'
-    'BSC3RyYW5zYWN0aW9uEjkKCXJlYWRfdGltZRgKIAEoCzIaLmdvb2dsZS5wcm90b2J1Zi5UaW1l'
-    'c3RhbXBIAFIIcmVhZFRpbWUSIQoMc2hvd19taXNzaW5nGAwgASgIUgtzaG93TWlzc2luZ0IWCh'
-    'Rjb25zaXN0ZW5jeV9zZWxlY3Rvcg==');
+    'ChRMaXN0RG9jdW1lbnRzUmVxdWVzdBIcCgZwYXJlbnQYASABKAlCBOJBAQJSBnBhcmVudBIpCg'
+    '1jb2xsZWN0aW9uX2lkGAIgASgJQgTiQQEBUgxjb2xsZWN0aW9uSWQSIQoJcGFnZV9zaXplGAMg'
+    'ASgFQgTiQQEBUghwYWdlU2l6ZRIjCgpwYWdlX3Rva2VuGAQgASgJQgTiQQEBUglwYWdlVG9rZW'
+    '4SHwoIb3JkZXJfYnkYBiABKAlCBOJBAQFSB29yZGVyQnkSOwoEbWFzaxgHIAEoCzIhLmdvb2ds'
+    'ZS5maXJlc3RvcmUudjEuRG9jdW1lbnRNYXNrQgTiQQEBUgRtYXNrEiIKC3RyYW5zYWN0aW9uGA'
+    'ggASgMSABSC3RyYW5zYWN0aW9uEjkKCXJlYWRfdGltZRgKIAEoCzIaLmdvb2dsZS5wcm90b2J1'
+    'Zi5UaW1lc3RhbXBIAFIIcmVhZFRpbWUSIQoMc2hvd19taXNzaW5nGAwgASgIUgtzaG93TWlzc2'
+    'luZxJSCg9yZXF1ZXN0X29wdGlvbnMYDSABKAsyIy5nb29nbGUuZmlyZXN0b3JlLnYxLlJlcXVl'
+    'c3RPcHRpb25zQgTiQQEBUg5yZXF1ZXN0T3B0aW9uc0IWChRjb25zaXN0ZW5jeV9zZWxlY3Rvcg'
+    '==');
 
 @$core.Deprecated('Use listDocumentsResponseDescriptor instead')
 const ListDocumentsResponse$json = {
@@ -155,16 +179,26 @@ const CreateDocumentRequest$json = {
       '6': '.google.firestore.v1.DocumentMask',
       '10': 'mask'
     },
+    {
+      '1': 'request_options',
+      '3': 6,
+      '4': 1,
+      '5': 11,
+      '6': '.google.firestore.v1.RequestOptions',
+      '8': {},
+      '10': 'requestOptions'
+    },
   ],
 };
 
 /// Descriptor for `CreateDocumentRequest`. Decode as a `google.protobuf.DescriptorProto`.
 final $typed_data.Uint8List createDocumentRequestDescriptor = $convert.base64Decode(
-    'ChVDcmVhdGVEb2N1bWVudFJlcXVlc3QSGwoGcGFyZW50GAEgASgJQgPgQQJSBnBhcmVudBIoCg'
-    '1jb2xsZWN0aW9uX2lkGAIgASgJQgPgQQJSDGNvbGxlY3Rpb25JZBIfCgtkb2N1bWVudF9pZBgD'
-    'IAEoCVIKZG9jdW1lbnRJZBI+Cghkb2N1bWVudBgEIAEoCzIdLmdvb2dsZS5maXJlc3RvcmUudj'
-    'EuRG9jdW1lbnRCA+BBAlIIZG9jdW1lbnQSNQoEbWFzaxgFIAEoCzIhLmdvb2dsZS5maXJlc3Rv'
-    'cmUudjEuRG9jdW1lbnRNYXNrUgRtYXNr');
+    'ChVDcmVhdGVEb2N1bWVudFJlcXVlc3QSHAoGcGFyZW50GAEgASgJQgTiQQECUgZwYXJlbnQSKQ'
+    'oNY29sbGVjdGlvbl9pZBgCIAEoCUIE4kEBAlIMY29sbGVjdGlvbklkEh8KC2RvY3VtZW50X2lk'
+    'GAMgASgJUgpkb2N1bWVudElkEj8KCGRvY3VtZW50GAQgASgLMh0uZ29vZ2xlLmZpcmVzdG9yZS'
+    '52MS5Eb2N1bWVudEIE4kEBAlIIZG9jdW1lbnQSNQoEbWFzaxgFIAEoCzIhLmdvb2dsZS5maXJl'
+    'c3RvcmUudjEuRG9jdW1lbnRNYXNrUgRtYXNrElIKD3JlcXVlc3Rfb3B0aW9ucxgGIAEoCzIjLm'
+    'dvb2dsZS5maXJlc3RvcmUudjEuUmVxdWVzdE9wdGlvbnNCBOJBAQFSDnJlcXVlc3RPcHRpb25z');
 
 @$core.Deprecated('Use updateDocumentRequestDescriptor instead')
 const UpdateDocumentRequest$json = {
@@ -203,17 +237,27 @@ const UpdateDocumentRequest$json = {
       '6': '.google.firestore.v1.Precondition',
       '10': 'currentDocument'
     },
+    {
+      '1': 'request_options',
+      '3': 5,
+      '4': 1,
+      '5': 11,
+      '6': '.google.firestore.v1.RequestOptions',
+      '8': {},
+      '10': 'requestOptions'
+    },
   ],
 };
 
 /// Descriptor for `UpdateDocumentRequest`. Decode as a `google.protobuf.DescriptorProto`.
 final $typed_data.Uint8List updateDocumentRequestDescriptor = $convert.base64Decode(
-    'ChVVcGRhdGVEb2N1bWVudFJlcXVlc3QSPgoIZG9jdW1lbnQYASABKAsyHS5nb29nbGUuZmlyZX'
-    'N0b3JlLnYxLkRvY3VtZW50QgPgQQJSCGRvY3VtZW50EkIKC3VwZGF0ZV9tYXNrGAIgASgLMiEu'
-    'Z29vZ2xlLmZpcmVzdG9yZS52MS5Eb2N1bWVudE1hc2tSCnVwZGF0ZU1hc2sSNQoEbWFzaxgDIA'
-    'EoCzIhLmdvb2dsZS5maXJlc3RvcmUudjEuRG9jdW1lbnRNYXNrUgRtYXNrEkwKEGN1cnJlbnRf'
-    'ZG9jdW1lbnQYBCABKAsyIS5nb29nbGUuZmlyZXN0b3JlLnYxLlByZWNvbmRpdGlvblIPY3Vycm'
-    'VudERvY3VtZW50');
+    'ChVVcGRhdGVEb2N1bWVudFJlcXVlc3QSPwoIZG9jdW1lbnQYASABKAsyHS5nb29nbGUuZmlyZX'
+    'N0b3JlLnYxLkRvY3VtZW50QgTiQQECUghkb2N1bWVudBJCCgt1cGRhdGVfbWFzaxgCIAEoCzIh'
+    'Lmdvb2dsZS5maXJlc3RvcmUudjEuRG9jdW1lbnRNYXNrUgp1cGRhdGVNYXNrEjUKBG1hc2sYAy'
+    'ABKAsyIS5nb29nbGUuZmlyZXN0b3JlLnYxLkRvY3VtZW50TWFza1IEbWFzaxJMChBjdXJyZW50'
+    'X2RvY3VtZW50GAQgASgLMiEuZ29vZ2xlLmZpcmVzdG9yZS52MS5QcmVjb25kaXRpb25SD2N1cn'
+    'JlbnREb2N1bWVudBJSCg9yZXF1ZXN0X29wdGlvbnMYBSABKAsyIy5nb29nbGUuZmlyZXN0b3Jl'
+    'LnYxLlJlcXVlc3RPcHRpb25zQgTiQQEBUg5yZXF1ZXN0T3B0aW9ucw==');
 
 @$core.Deprecated('Use deleteDocumentRequestDescriptor instead')
 const DeleteDocumentRequest$json = {
@@ -228,14 +272,24 @@ const DeleteDocumentRequest$json = {
       '6': '.google.firestore.v1.Precondition',
       '10': 'currentDocument'
     },
+    {
+      '1': 'request_options',
+      '3': 3,
+      '4': 1,
+      '5': 11,
+      '6': '.google.firestore.v1.RequestOptions',
+      '8': {},
+      '10': 'requestOptions'
+    },
   ],
 };
 
 /// Descriptor for `DeleteDocumentRequest`. Decode as a `google.protobuf.DescriptorProto`.
 final $typed_data.Uint8List deleteDocumentRequestDescriptor = $convert.base64Decode(
-    'ChVEZWxldGVEb2N1bWVudFJlcXVlc3QSFwoEbmFtZRgBIAEoCUID4EECUgRuYW1lEkwKEGN1cn'
-    'JlbnRfZG9jdW1lbnQYAiABKAsyIS5nb29nbGUuZmlyZXN0b3JlLnYxLlByZWNvbmRpdGlvblIP'
-    'Y3VycmVudERvY3VtZW50');
+    'ChVEZWxldGVEb2N1bWVudFJlcXVlc3QSGAoEbmFtZRgBIAEoCUIE4kEBAlIEbmFtZRJMChBjdX'
+    'JyZW50X2RvY3VtZW50GAIgASgLMiEuZ29vZ2xlLmZpcmVzdG9yZS52MS5QcmVjb25kaXRpb25S'
+    'D2N1cnJlbnREb2N1bWVudBJSCg9yZXF1ZXN0X29wdGlvbnMYAyABKAsyIy5nb29nbGUuZmlyZX'
+    'N0b3JlLnYxLlJlcXVlc3RPcHRpb25zQgTiQQEBUg5yZXF1ZXN0T3B0aW9ucw==');
 
 @$core.Deprecated('Use batchGetDocumentsRequestDescriptor instead')
 const BatchGetDocumentsRequest$json = {
@@ -270,6 +324,15 @@ const BatchGetDocumentsRequest$json = {
       '9': 0,
       '10': 'readTime'
     },
+    {
+      '1': 'request_options',
+      '3': 8,
+      '4': 1,
+      '5': 11,
+      '6': '.google.firestore.v1.RequestOptions',
+      '8': {},
+      '10': 'requestOptions'
+    },
   ],
   '8': [
     {'1': 'consistency_selector'},
@@ -278,13 +341,14 @@ const BatchGetDocumentsRequest$json = {
 
 /// Descriptor for `BatchGetDocumentsRequest`. Decode as a `google.protobuf.DescriptorProto`.
 final $typed_data.Uint8List batchGetDocumentsRequestDescriptor = $convert.base64Decode(
-    'ChhCYXRjaEdldERvY3VtZW50c1JlcXVlc3QSHwoIZGF0YWJhc2UYASABKAlCA+BBAlIIZGF0YW'
-    'Jhc2USHAoJZG9jdW1lbnRzGAIgAygJUglkb2N1bWVudHMSNQoEbWFzaxgDIAEoCzIhLmdvb2ds'
-    'ZS5maXJlc3RvcmUudjEuRG9jdW1lbnRNYXNrUgRtYXNrEiIKC3RyYW5zYWN0aW9uGAQgASgMSA'
-    'BSC3RyYW5zYWN0aW9uElIKD25ld190cmFuc2FjdGlvbhgFIAEoCzInLmdvb2dsZS5maXJlc3Rv'
-    'cmUudjEuVHJhbnNhY3Rpb25PcHRpb25zSABSDm5ld1RyYW5zYWN0aW9uEjkKCXJlYWRfdGltZR'
-    'gHIAEoCzIaLmdvb2dsZS5wcm90b2J1Zi5UaW1lc3RhbXBIAFIIcmVhZFRpbWVCFgoUY29uc2lz'
-    'dGVuY3lfc2VsZWN0b3I=');
+    'ChhCYXRjaEdldERvY3VtZW50c1JlcXVlc3QSIAoIZGF0YWJhc2UYASABKAlCBOJBAQJSCGRhdG'
+    'FiYXNlEhwKCWRvY3VtZW50cxgCIAMoCVIJZG9jdW1lbnRzEjUKBG1hc2sYAyABKAsyIS5nb29n'
+    'bGUuZmlyZXN0b3JlLnYxLkRvY3VtZW50TWFza1IEbWFzaxIiCgt0cmFuc2FjdGlvbhgEIAEoDE'
+    'gAUgt0cmFuc2FjdGlvbhJSCg9uZXdfdHJhbnNhY3Rpb24YBSABKAsyJy5nb29nbGUuZmlyZXN0'
+    'b3JlLnYxLlRyYW5zYWN0aW9uT3B0aW9uc0gAUg5uZXdUcmFuc2FjdGlvbhI5CglyZWFkX3RpbW'
+    'UYByABKAsyGi5nb29nbGUucHJvdG9idWYuVGltZXN0YW1wSABSCHJlYWRUaW1lElIKD3JlcXVl'
+    'c3Rfb3B0aW9ucxgIIAEoCzIjLmdvb2dsZS5maXJlc3RvcmUudjEuUmVxdWVzdE9wdGlvbnNCBO'
+    'JBAQFSDnJlcXVlc3RPcHRpb25zQhYKFGNvbnNpc3RlbmN5X3NlbGVjdG9y');
 
 @$core.Deprecated('Use batchGetDocumentsResponseDescriptor instead')
 const BatchGetDocumentsResponse$json = {
@@ -335,14 +399,24 @@ const BeginTransactionRequest$json = {
       '6': '.google.firestore.v1.TransactionOptions',
       '10': 'options'
     },
+    {
+      '1': 'request_options',
+      '3': 3,
+      '4': 1,
+      '5': 11,
+      '6': '.google.firestore.v1.RequestOptions',
+      '8': {},
+      '10': 'requestOptions'
+    },
   ],
 };
 
 /// Descriptor for `BeginTransactionRequest`. Decode as a `google.protobuf.DescriptorProto`.
 final $typed_data.Uint8List beginTransactionRequestDescriptor = $convert.base64Decode(
-    'ChdCZWdpblRyYW5zYWN0aW9uUmVxdWVzdBIfCghkYXRhYmFzZRgBIAEoCUID4EECUghkYXRhYm'
-    'FzZRJBCgdvcHRpb25zGAIgASgLMicuZ29vZ2xlLmZpcmVzdG9yZS52MS5UcmFuc2FjdGlvbk9w'
-    'dGlvbnNSB29wdGlvbnM=');
+    'ChdCZWdpblRyYW5zYWN0aW9uUmVxdWVzdBIgCghkYXRhYmFzZRgBIAEoCUIE4kEBAlIIZGF0YW'
+    'Jhc2USQQoHb3B0aW9ucxgCIAEoCzInLmdvb2dsZS5maXJlc3RvcmUudjEuVHJhbnNhY3Rpb25P'
+    'cHRpb25zUgdvcHRpb25zElIKD3JlcXVlc3Rfb3B0aW9ucxgDIAEoCzIjLmdvb2dsZS5maXJlc3'
+    'RvcmUudjEuUmVxdWVzdE9wdGlvbnNCBOJBAQFSDnJlcXVlc3RPcHRpb25z');
 
 @$core.Deprecated('Use beginTransactionResponseDescriptor instead')
 const BeginTransactionResponse$json = {
@@ -372,14 +446,24 @@ const CommitRequest$json = {
       '10': 'writes'
     },
     {'1': 'transaction', '3': 3, '4': 1, '5': 12, '10': 'transaction'},
+    {
+      '1': 'request_options',
+      '3': 4,
+      '4': 1,
+      '5': 11,
+      '6': '.google.firestore.v1.RequestOptions',
+      '8': {},
+      '10': 'requestOptions'
+    },
   ],
 };
 
 /// Descriptor for `CommitRequest`. Decode as a `google.protobuf.DescriptorProto`.
 final $typed_data.Uint8List commitRequestDescriptor = $convert.base64Decode(
-    'Cg1Db21taXRSZXF1ZXN0Eh8KCGRhdGFiYXNlGAEgASgJQgPgQQJSCGRhdGFiYXNlEjIKBndyaX'
-    'RlcxgCIAMoCzIaLmdvb2dsZS5maXJlc3RvcmUudjEuV3JpdGVSBndyaXRlcxIgCgt0cmFuc2Fj'
-    'dGlvbhgDIAEoDFILdHJhbnNhY3Rpb24=');
+    'Cg1Db21taXRSZXF1ZXN0EiAKCGRhdGFiYXNlGAEgASgJQgTiQQECUghkYXRhYmFzZRIyCgZ3cm'
+    'l0ZXMYAiADKAsyGi5nb29nbGUuZmlyZXN0b3JlLnYxLldyaXRlUgZ3cml0ZXMSIAoLdHJhbnNh'
+    'Y3Rpb24YAyABKAxSC3RyYW5zYWN0aW9uElIKD3JlcXVlc3Rfb3B0aW9ucxgEIAEoCzIjLmdvb2'
+    'dsZS5maXJlc3RvcmUudjEuUmVxdWVzdE9wdGlvbnNCBOJBAQFSDnJlcXVlc3RPcHRpb25z');
 
 @$core.Deprecated('Use commitResponseDescriptor instead')
 const CommitResponse$json = {
@@ -416,13 +500,24 @@ const RollbackRequest$json = {
   '2': [
     {'1': 'database', '3': 1, '4': 1, '5': 9, '8': {}, '10': 'database'},
     {'1': 'transaction', '3': 2, '4': 1, '5': 12, '8': {}, '10': 'transaction'},
+    {
+      '1': 'request_options',
+      '3': 3,
+      '4': 1,
+      '5': 11,
+      '6': '.google.firestore.v1.RequestOptions',
+      '8': {},
+      '10': 'requestOptions'
+    },
   ],
 };
 
 /// Descriptor for `RollbackRequest`. Decode as a `google.protobuf.DescriptorProto`.
 final $typed_data.Uint8List rollbackRequestDescriptor = $convert.base64Decode(
-    'Cg9Sb2xsYmFja1JlcXVlc3QSHwoIZGF0YWJhc2UYASABKAlCA+BBAlIIZGF0YWJhc2USJQoLdH'
-    'JhbnNhY3Rpb24YAiABKAxCA+BBAlILdHJhbnNhY3Rpb24=');
+    'Cg9Sb2xsYmFja1JlcXVlc3QSIAoIZGF0YWJhc2UYASABKAlCBOJBAQJSCGRhdGFiYXNlEiYKC3'
+    'RyYW5zYWN0aW9uGAIgASgMQgTiQQECUgt0cmFuc2FjdGlvbhJSCg9yZXF1ZXN0X29wdGlvbnMY'
+    'AyABKAsyIy5nb29nbGUuZmlyZXN0b3JlLnYxLlJlcXVlc3RPcHRpb25zQgTiQQEBUg5yZXF1ZX'
+    'N0T3B0aW9ucw==');
 
 @$core.Deprecated('Use runQueryRequestDescriptor instead')
 const RunQueryRequest$json = {
@@ -457,6 +552,24 @@ const RunQueryRequest$json = {
       '9': 1,
       '10': 'readTime'
     },
+    {
+      '1': 'explain_options',
+      '3': 10,
+      '4': 1,
+      '5': 11,
+      '6': '.google.firestore.v1.ExplainOptions',
+      '8': {},
+      '10': 'explainOptions'
+    },
+    {
+      '1': 'request_options',
+      '3': 11,
+      '4': 1,
+      '5': 11,
+      '6': '.google.firestore.v1.RequestOptions',
+      '8': {},
+      '10': 'requestOptions'
+    },
   ],
   '8': [
     {'1': 'query_type'},
@@ -466,13 +579,16 @@ const RunQueryRequest$json = {
 
 /// Descriptor for `RunQueryRequest`. Decode as a `google.protobuf.DescriptorProto`.
 final $typed_data.Uint8List runQueryRequestDescriptor = $convert.base64Decode(
-    'Cg9SdW5RdWVyeVJlcXVlc3QSGwoGcGFyZW50GAEgASgJQgPgQQJSBnBhcmVudBJRChBzdHJ1Y3'
-    'R1cmVkX3F1ZXJ5GAIgASgLMiQuZ29vZ2xlLmZpcmVzdG9yZS52MS5TdHJ1Y3R1cmVkUXVlcnlI'
-    'AFIPc3RydWN0dXJlZFF1ZXJ5EiIKC3RyYW5zYWN0aW9uGAUgASgMSAFSC3RyYW5zYWN0aW9uEl'
-    'IKD25ld190cmFuc2FjdGlvbhgGIAEoCzInLmdvb2dsZS5maXJlc3RvcmUudjEuVHJhbnNhY3Rp'
-    'b25PcHRpb25zSAFSDm5ld1RyYW5zYWN0aW9uEjkKCXJlYWRfdGltZRgHIAEoCzIaLmdvb2dsZS'
-    '5wcm90b2J1Zi5UaW1lc3RhbXBIAVIIcmVhZFRpbWVCDAoKcXVlcnlfdHlwZUIWChRjb25zaXN0'
-    'ZW5jeV9zZWxlY3Rvcg==');
+    'Cg9SdW5RdWVyeVJlcXVlc3QSHAoGcGFyZW50GAEgASgJQgTiQQECUgZwYXJlbnQSUQoQc3RydW'
+    'N0dXJlZF9xdWVyeRgCIAEoCzIkLmdvb2dsZS5maXJlc3RvcmUudjEuU3RydWN0dXJlZFF1ZXJ5'
+    'SABSD3N0cnVjdHVyZWRRdWVyeRIiCgt0cmFuc2FjdGlvbhgFIAEoDEgBUgt0cmFuc2FjdGlvbh'
+    'JSCg9uZXdfdHJhbnNhY3Rpb24YBiABKAsyJy5nb29nbGUuZmlyZXN0b3JlLnYxLlRyYW5zYWN0'
+    'aW9uT3B0aW9uc0gBUg5uZXdUcmFuc2FjdGlvbhI5CglyZWFkX3RpbWUYByABKAsyGi5nb29nbG'
+    'UucHJvdG9idWYuVGltZXN0YW1wSAFSCHJlYWRUaW1lElIKD2V4cGxhaW5fb3B0aW9ucxgKIAEo'
+    'CzIjLmdvb2dsZS5maXJlc3RvcmUudjEuRXhwbGFpbk9wdGlvbnNCBOJBAQFSDmV4cGxhaW5PcH'
+    'Rpb25zElIKD3JlcXVlc3Rfb3B0aW9ucxgLIAEoCzIjLmdvb2dsZS5maXJlc3RvcmUudjEuUmVx'
+    'dWVzdE9wdGlvbnNCBOJBAQFSDnJlcXVlc3RPcHRpb25zQgwKCnF1ZXJ5X3R5cGVCFgoUY29uc2'
+    'lzdGVuY3lfc2VsZWN0b3I=');
 
 @$core.Deprecated('Use runQueryResponseDescriptor instead')
 const RunQueryResponse$json = {
@@ -497,6 +613,14 @@ const RunQueryResponse$json = {
     },
     {'1': 'skipped_results', '3': 4, '4': 1, '5': 5, '10': 'skippedResults'},
     {'1': 'done', '3': 6, '4': 1, '5': 8, '9': 0, '10': 'done'},
+    {
+      '1': 'explain_metrics',
+      '3': 11,
+      '4': 1,
+      '5': 11,
+      '6': '.google.firestore.v1.ExplainMetrics',
+      '10': 'explainMetrics'
+    },
   ],
   '8': [
     {'1': 'continuation_selector'},
@@ -509,7 +633,119 @@ final $typed_data.Uint8List runQueryResponseDescriptor = $convert.base64Decode(
     'hkb2N1bWVudBgBIAEoCzIdLmdvb2dsZS5maXJlc3RvcmUudjEuRG9jdW1lbnRSCGRvY3VtZW50'
     'EjcKCXJlYWRfdGltZRgDIAEoCzIaLmdvb2dsZS5wcm90b2J1Zi5UaW1lc3RhbXBSCHJlYWRUaW'
     '1lEicKD3NraXBwZWRfcmVzdWx0cxgEIAEoBVIOc2tpcHBlZFJlc3VsdHMSFAoEZG9uZRgGIAEo'
-    'CEgAUgRkb25lQhcKFWNvbnRpbnVhdGlvbl9zZWxlY3Rvcg==');
+    'CEgAUgRkb25lEkwKD2V4cGxhaW5fbWV0cmljcxgLIAEoCzIjLmdvb2dsZS5maXJlc3RvcmUudj'
+    'EuRXhwbGFpbk1ldHJpY3NSDmV4cGxhaW5NZXRyaWNzQhcKFWNvbnRpbnVhdGlvbl9zZWxlY3Rv'
+    'cg==');
+
+@$core.Deprecated('Use executePipelineRequestDescriptor instead')
+const ExecutePipelineRequest$json = {
+  '1': 'ExecutePipelineRequest',
+  '2': [
+    {'1': 'database', '3': 1, '4': 1, '5': 9, '8': {}, '10': 'database'},
+    {
+      '1': 'structured_pipeline',
+      '3': 2,
+      '4': 1,
+      '5': 11,
+      '6': '.google.firestore.v1.StructuredPipeline',
+      '9': 0,
+      '10': 'structuredPipeline'
+    },
+    {'1': 'transaction', '3': 5, '4': 1, '5': 12, '9': 1, '10': 'transaction'},
+    {
+      '1': 'new_transaction',
+      '3': 6,
+      '4': 1,
+      '5': 11,
+      '6': '.google.firestore.v1.TransactionOptions',
+      '9': 1,
+      '10': 'newTransaction'
+    },
+    {
+      '1': 'read_time',
+      '3': 7,
+      '4': 1,
+      '5': 11,
+      '6': '.google.protobuf.Timestamp',
+      '9': 1,
+      '10': 'readTime'
+    },
+    {
+      '1': 'auto_commit_transaction',
+      '3': 9,
+      '4': 1,
+      '5': 8,
+      '8': {},
+      '10': 'autoCommitTransaction'
+    },
+    {
+      '1': 'request_options',
+      '3': 10,
+      '4': 1,
+      '5': 11,
+      '6': '.google.firestore.v1.RequestOptions',
+      '8': {},
+      '10': 'requestOptions'
+    },
+  ],
+  '8': [
+    {'1': 'pipeline_type'},
+    {'1': 'consistency_selector'},
+  ],
+};
+
+/// Descriptor for `ExecutePipelineRequest`. Decode as a `google.protobuf.DescriptorProto`.
+final $typed_data.Uint8List executePipelineRequestDescriptor = $convert.base64Decode(
+    'ChZFeGVjdXRlUGlwZWxpbmVSZXF1ZXN0EiAKCGRhdGFiYXNlGAEgASgJQgTiQQECUghkYXRhYm'
+    'FzZRJaChNzdHJ1Y3R1cmVkX3BpcGVsaW5lGAIgASgLMicuZ29vZ2xlLmZpcmVzdG9yZS52MS5T'
+    'dHJ1Y3R1cmVkUGlwZWxpbmVIAFISc3RydWN0dXJlZFBpcGVsaW5lEiIKC3RyYW5zYWN0aW9uGA'
+    'UgASgMSAFSC3RyYW5zYWN0aW9uElIKD25ld190cmFuc2FjdGlvbhgGIAEoCzInLmdvb2dsZS5m'
+    'aXJlc3RvcmUudjEuVHJhbnNhY3Rpb25PcHRpb25zSAFSDm5ld1RyYW5zYWN0aW9uEjkKCXJlYW'
+    'RfdGltZRgHIAEoCzIaLmdvb2dsZS5wcm90b2J1Zi5UaW1lc3RhbXBIAVIIcmVhZFRpbWUSPAoX'
+    'YXV0b19jb21taXRfdHJhbnNhY3Rpb24YCSABKAhCBOJBAQFSFWF1dG9Db21taXRUcmFuc2FjdG'
+    'lvbhJSCg9yZXF1ZXN0X29wdGlvbnMYCiABKAsyIy5nb29nbGUuZmlyZXN0b3JlLnYxLlJlcXVl'
+    'c3RPcHRpb25zQgTiQQEBUg5yZXF1ZXN0T3B0aW9uc0IPCg1waXBlbGluZV90eXBlQhYKFGNvbn'
+    'Npc3RlbmN5X3NlbGVjdG9y');
+
+@$core.Deprecated('Use executePipelineResponseDescriptor instead')
+const ExecutePipelineResponse$json = {
+  '1': 'ExecutePipelineResponse',
+  '2': [
+    {'1': 'transaction', '3': 1, '4': 1, '5': 12, '10': 'transaction'},
+    {
+      '1': 'results',
+      '3': 2,
+      '4': 3,
+      '5': 11,
+      '6': '.google.firestore.v1.Document',
+      '10': 'results'
+    },
+    {
+      '1': 'execution_time',
+      '3': 3,
+      '4': 1,
+      '5': 11,
+      '6': '.google.protobuf.Timestamp',
+      '10': 'executionTime'
+    },
+    {
+      '1': 'explain_stats',
+      '3': 4,
+      '4': 1,
+      '5': 11,
+      '6': '.google.firestore.v1.ExplainStats',
+      '10': 'explainStats'
+    },
+  ],
+};
+
+/// Descriptor for `ExecutePipelineResponse`. Decode as a `google.protobuf.DescriptorProto`.
+final $typed_data.Uint8List executePipelineResponseDescriptor = $convert.base64Decode(
+    'ChdFeGVjdXRlUGlwZWxpbmVSZXNwb25zZRIgCgt0cmFuc2FjdGlvbhgBIAEoDFILdHJhbnNhY3'
+    'Rpb24SNwoHcmVzdWx0cxgCIAMoCzIdLmdvb2dsZS5maXJlc3RvcmUudjEuRG9jdW1lbnRSB3Jl'
+    'c3VsdHMSQQoOZXhlY3V0aW9uX3RpbWUYAyABKAsyGi5nb29nbGUucHJvdG9idWYuVGltZXN0YW'
+    '1wUg1leGVjdXRpb25UaW1lEkYKDWV4cGxhaW5fc3RhdHMYBCABKAsyIS5nb29nbGUuZmlyZXN0'
+    'b3JlLnYxLkV4cGxhaW5TdGF0c1IMZXhwbGFpblN0YXRz');
 
 @$core.Deprecated('Use runAggregationQueryRequestDescriptor instead')
 const RunAggregationQueryRequest$json = {
@@ -544,6 +780,24 @@ const RunAggregationQueryRequest$json = {
       '9': 1,
       '10': 'readTime'
     },
+    {
+      '1': 'explain_options',
+      '3': 8,
+      '4': 1,
+      '5': 11,
+      '6': '.google.firestore.v1.ExplainOptions',
+      '8': {},
+      '10': 'explainOptions'
+    },
+    {
+      '1': 'request_options',
+      '3': 9,
+      '4': 1,
+      '5': 11,
+      '6': '.google.firestore.v1.RequestOptions',
+      '8': {},
+      '10': 'requestOptions'
+    },
   ],
   '8': [
     {'1': 'query_type'},
@@ -553,14 +807,17 @@ const RunAggregationQueryRequest$json = {
 
 /// Descriptor for `RunAggregationQueryRequest`. Decode as a `google.protobuf.DescriptorProto`.
 final $typed_data.Uint8List runAggregationQueryRequestDescriptor = $convert.base64Decode(
-    'ChpSdW5BZ2dyZWdhdGlvblF1ZXJ5UmVxdWVzdBIbCgZwYXJlbnQYASABKAlCA+BBAlIGcGFyZW'
-    '50EnMKHHN0cnVjdHVyZWRfYWdncmVnYXRpb25fcXVlcnkYAiABKAsyLy5nb29nbGUuZmlyZXN0'
-    'b3JlLnYxLlN0cnVjdHVyZWRBZ2dyZWdhdGlvblF1ZXJ5SABSGnN0cnVjdHVyZWRBZ2dyZWdhdG'
-    'lvblF1ZXJ5EiIKC3RyYW5zYWN0aW9uGAQgASgMSAFSC3RyYW5zYWN0aW9uElIKD25ld190cmFu'
-    'c2FjdGlvbhgFIAEoCzInLmdvb2dsZS5maXJlc3RvcmUudjEuVHJhbnNhY3Rpb25PcHRpb25zSA'
-    'FSDm5ld1RyYW5zYWN0aW9uEjkKCXJlYWRfdGltZRgGIAEoCzIaLmdvb2dsZS5wcm90b2J1Zi5U'
-    'aW1lc3RhbXBIAVIIcmVhZFRpbWVCDAoKcXVlcnlfdHlwZUIWChRjb25zaXN0ZW5jeV9zZWxlY3'
-    'Rvcg==');
+    'ChpSdW5BZ2dyZWdhdGlvblF1ZXJ5UmVxdWVzdBIcCgZwYXJlbnQYASABKAlCBOJBAQJSBnBhcm'
+    'VudBJzChxzdHJ1Y3R1cmVkX2FnZ3JlZ2F0aW9uX3F1ZXJ5GAIgASgLMi8uZ29vZ2xlLmZpcmVz'
+    'dG9yZS52MS5TdHJ1Y3R1cmVkQWdncmVnYXRpb25RdWVyeUgAUhpzdHJ1Y3R1cmVkQWdncmVnYX'
+    'Rpb25RdWVyeRIiCgt0cmFuc2FjdGlvbhgEIAEoDEgBUgt0cmFuc2FjdGlvbhJSCg9uZXdfdHJh'
+    'bnNhY3Rpb24YBSABKAsyJy5nb29nbGUuZmlyZXN0b3JlLnYxLlRyYW5zYWN0aW9uT3B0aW9uc0'
+    'gBUg5uZXdUcmFuc2FjdGlvbhI5CglyZWFkX3RpbWUYBiABKAsyGi5nb29nbGUucHJvdG9idWYu'
+    'VGltZXN0YW1wSAFSCHJlYWRUaW1lElIKD2V4cGxhaW5fb3B0aW9ucxgIIAEoCzIjLmdvb2dsZS'
+    '5maXJlc3RvcmUudjEuRXhwbGFpbk9wdGlvbnNCBOJBAQFSDmV4cGxhaW5PcHRpb25zElIKD3Jl'
+    'cXVlc3Rfb3B0aW9ucxgJIAEoCzIjLmdvb2dsZS5maXJlc3RvcmUudjEuUmVxdWVzdE9wdGlvbn'
+    'NCBOJBAQFSDnJlcXVlc3RPcHRpb25zQgwKCnF1ZXJ5X3R5cGVCFgoUY29uc2lzdGVuY3lfc2Vs'
+    'ZWN0b3I=');
 
 @$core.Deprecated('Use runAggregationQueryResponseDescriptor instead')
 const RunAggregationQueryResponse$json = {
@@ -583,6 +840,14 @@ const RunAggregationQueryResponse$json = {
       '6': '.google.protobuf.Timestamp',
       '10': 'readTime'
     },
+    {
+      '1': 'explain_metrics',
+      '3': 10,
+      '4': 1,
+      '5': 11,
+      '6': '.google.firestore.v1.ExplainMetrics',
+      '10': 'explainMetrics'
+    },
   ],
 };
 
@@ -591,7 +856,8 @@ final $typed_data.Uint8List runAggregationQueryResponseDescriptor = $convert.bas
     'ChtSdW5BZ2dyZWdhdGlvblF1ZXJ5UmVzcG9uc2USPgoGcmVzdWx0GAEgASgLMiYuZ29vZ2xlLm'
     'ZpcmVzdG9yZS52MS5BZ2dyZWdhdGlvblJlc3VsdFIGcmVzdWx0EiAKC3RyYW5zYWN0aW9uGAIg'
     'ASgMUgt0cmFuc2FjdGlvbhI3CglyZWFkX3RpbWUYAyABKAsyGi5nb29nbGUucHJvdG9idWYuVG'
-    'ltZXN0YW1wUghyZWFkVGltZQ==');
+    'ltZXN0YW1wUghyZWFkVGltZRJMCg9leHBsYWluX21ldHJpY3MYCiABKAsyIy5nb29nbGUuZmly'
+    'ZXN0b3JlLnYxLkV4cGxhaW5NZXRyaWNzUg5leHBsYWluTWV0cmljcw==');
 
 @$core.Deprecated('Use partitionQueryRequestDescriptor instead')
 const PartitionQueryRequest$json = {
@@ -619,6 +885,15 @@ const PartitionQueryRequest$json = {
       '9': 1,
       '10': 'readTime'
     },
+    {
+      '1': 'request_options',
+      '3': 7,
+      '4': 1,
+      '5': 11,
+      '6': '.google.firestore.v1.RequestOptions',
+      '8': {},
+      '10': 'requestOptions'
+    },
   ],
   '8': [
     {'1': 'query_type'},
@@ -628,12 +903,14 @@ const PartitionQueryRequest$json = {
 
 /// Descriptor for `PartitionQueryRequest`. Decode as a `google.protobuf.DescriptorProto`.
 final $typed_data.Uint8List partitionQueryRequestDescriptor = $convert.base64Decode(
-    'ChVQYXJ0aXRpb25RdWVyeVJlcXVlc3QSGwoGcGFyZW50GAEgASgJQgPgQQJSBnBhcmVudBJRCh'
-    'BzdHJ1Y3R1cmVkX3F1ZXJ5GAIgASgLMiQuZ29vZ2xlLmZpcmVzdG9yZS52MS5TdHJ1Y3R1cmVk'
-    'UXVlcnlIAFIPc3RydWN0dXJlZFF1ZXJ5EicKD3BhcnRpdGlvbl9jb3VudBgDIAEoA1IOcGFydG'
-    'l0aW9uQ291bnQSHQoKcGFnZV90b2tlbhgEIAEoCVIJcGFnZVRva2VuEhsKCXBhZ2Vfc2l6ZRgF'
-    'IAEoBVIIcGFnZVNpemUSOQoJcmVhZF90aW1lGAYgASgLMhouZ29vZ2xlLnByb3RvYnVmLlRpbW'
-    'VzdGFtcEgBUghyZWFkVGltZUIMCgpxdWVyeV90eXBlQhYKFGNvbnNpc3RlbmN5X3NlbGVjdG9y');
+    'ChVQYXJ0aXRpb25RdWVyeVJlcXVlc3QSHAoGcGFyZW50GAEgASgJQgTiQQECUgZwYXJlbnQSUQ'
+    'oQc3RydWN0dXJlZF9xdWVyeRgCIAEoCzIkLmdvb2dsZS5maXJlc3RvcmUudjEuU3RydWN0dXJl'
+    'ZFF1ZXJ5SABSD3N0cnVjdHVyZWRRdWVyeRInCg9wYXJ0aXRpb25fY291bnQYAyABKANSDnBhcn'
+    'RpdGlvbkNvdW50Eh0KCnBhZ2VfdG9rZW4YBCABKAlSCXBhZ2VUb2tlbhIbCglwYWdlX3NpemUY'
+    'BSABKAVSCHBhZ2VTaXplEjkKCXJlYWRfdGltZRgGIAEoCzIaLmdvb2dsZS5wcm90b2J1Zi5UaW'
+    '1lc3RhbXBIAVIIcmVhZFRpbWUSUgoPcmVxdWVzdF9vcHRpb25zGAcgASgLMiMuZ29vZ2xlLmZp'
+    'cmVzdG9yZS52MS5SZXF1ZXN0T3B0aW9uc0IE4kEBAVIOcmVxdWVzdE9wdGlvbnNCDAoKcXVlcn'
+    'lfdHlwZUIWChRjb25zaXN0ZW5jeV9zZWxlY3Rvcg==');
 
 @$core.Deprecated('Use partitionQueryResponseDescriptor instead')
 const PartitionQueryResponse$json = {
@@ -680,6 +957,15 @@ const WriteRequest$json = {
       '6': '.google.firestore.v1.WriteRequest.LabelsEntry',
       '10': 'labels'
     },
+    {
+      '1': 'request_options',
+      '3': 6,
+      '4': 1,
+      '5': 11,
+      '6': '.google.firestore.v1.RequestOptions',
+      '8': {},
+      '10': 'requestOptions'
+    },
   ],
   '3': [WriteRequest_LabelsEntry$json],
 };
@@ -696,12 +982,13 @@ const WriteRequest_LabelsEntry$json = {
 
 /// Descriptor for `WriteRequest`. Decode as a `google.protobuf.DescriptorProto`.
 final $typed_data.Uint8List writeRequestDescriptor = $convert.base64Decode(
-    'CgxXcml0ZVJlcXVlc3QSHwoIZGF0YWJhc2UYASABKAlCA+BBAlIIZGF0YWJhc2USGwoJc3RyZW'
-    'FtX2lkGAIgASgJUghzdHJlYW1JZBIyCgZ3cml0ZXMYAyADKAsyGi5nb29nbGUuZmlyZXN0b3Jl'
-    'LnYxLldyaXRlUgZ3cml0ZXMSIQoMc3RyZWFtX3Rva2VuGAQgASgMUgtzdHJlYW1Ub2tlbhJFCg'
-    'ZsYWJlbHMYBSADKAsyLS5nb29nbGUuZmlyZXN0b3JlLnYxLldyaXRlUmVxdWVzdC5MYWJlbHNF'
-    'bnRyeVIGbGFiZWxzGjkKC0xhYmVsc0VudHJ5EhAKA2tleRgBIAEoCVIDa2V5EhQKBXZhbHVlGA'
-    'IgASgJUgV2YWx1ZToCOAE=');
+    'CgxXcml0ZVJlcXVlc3QSIAoIZGF0YWJhc2UYASABKAlCBOJBAQJSCGRhdGFiYXNlEhsKCXN0cm'
+    'VhbV9pZBgCIAEoCVIIc3RyZWFtSWQSMgoGd3JpdGVzGAMgAygLMhouZ29vZ2xlLmZpcmVzdG9y'
+    'ZS52MS5Xcml0ZVIGd3JpdGVzEiEKDHN0cmVhbV90b2tlbhgEIAEoDFILc3RyZWFtVG9rZW4SRQ'
+    'oGbGFiZWxzGAUgAygLMi0uZ29vZ2xlLmZpcmVzdG9yZS52MS5Xcml0ZVJlcXVlc3QuTGFiZWxz'
+    'RW50cnlSBmxhYmVscxJSCg9yZXF1ZXN0X29wdGlvbnMYBiABKAsyIy5nb29nbGUuZmlyZXN0b3'
+    'JlLnYxLlJlcXVlc3RPcHRpb25zQgTiQQEBUg5yZXF1ZXN0T3B0aW9ucxo5CgtMYWJlbHNFbnRy'
+    'eRIQCgNrZXkYASABKAlSA2tleRIUCgV2YWx1ZRgCIAEoCVIFdmFsdWU6AjgB');
 
 @$core.Deprecated('Use writeResponseDescriptor instead')
 const WriteResponse$json = {
@@ -765,6 +1052,15 @@ const ListenRequest$json = {
       '6': '.google.firestore.v1.ListenRequest.LabelsEntry',
       '10': 'labels'
     },
+    {
+      '1': 'request_options',
+      '3': 5,
+      '4': 1,
+      '5': 11,
+      '6': '.google.firestore.v1.RequestOptions',
+      '8': {},
+      '10': 'requestOptions'
+    },
   ],
   '3': [ListenRequest_LabelsEntry$json],
   '8': [
@@ -784,12 +1080,13 @@ const ListenRequest_LabelsEntry$json = {
 
 /// Descriptor for `ListenRequest`. Decode as a `google.protobuf.DescriptorProto`.
 final $typed_data.Uint8List listenRequestDescriptor = $convert.base64Decode(
-    'Cg1MaXN0ZW5SZXF1ZXN0Eh8KCGRhdGFiYXNlGAEgASgJQgPgQQJSCGRhdGFiYXNlEjwKCmFkZF'
-    '90YXJnZXQYAiABKAsyGy5nb29nbGUuZmlyZXN0b3JlLnYxLlRhcmdldEgAUglhZGRUYXJnZXQS'
-    'JQoNcmVtb3ZlX3RhcmdldBgDIAEoBUgAUgxyZW1vdmVUYXJnZXQSRgoGbGFiZWxzGAQgAygLMi'
-    '4uZ29vZ2xlLmZpcmVzdG9yZS52MS5MaXN0ZW5SZXF1ZXN0LkxhYmVsc0VudHJ5UgZsYWJlbHMa'
-    'OQoLTGFiZWxzRW50cnkSEAoDa2V5GAEgASgJUgNrZXkSFAoFdmFsdWUYAiABKAlSBXZhbHVlOg'
-    'I4AUIPCg10YXJnZXRfY2hhbmdl');
+    'Cg1MaXN0ZW5SZXF1ZXN0EiAKCGRhdGFiYXNlGAEgASgJQgTiQQECUghkYXRhYmFzZRI8CgphZG'
+    'RfdGFyZ2V0GAIgASgLMhsuZ29vZ2xlLmZpcmVzdG9yZS52MS5UYXJnZXRIAFIJYWRkVGFyZ2V0'
+    'EiUKDXJlbW92ZV90YXJnZXQYAyABKAVIAFIMcmVtb3ZlVGFyZ2V0EkYKBmxhYmVscxgEIAMoCz'
+    'IuLmdvb2dsZS5maXJlc3RvcmUudjEuTGlzdGVuUmVxdWVzdC5MYWJlbHNFbnRyeVIGbGFiZWxz'
+    'ElIKD3JlcXVlc3Rfb3B0aW9ucxgFIAEoCzIjLmdvb2dsZS5maXJlc3RvcmUudjEuUmVxdWVzdE'
+    '9wdGlvbnNCBOJBAQFSDnJlcXVlc3RPcHRpb25zGjkKC0xhYmVsc0VudHJ5EhAKA2tleRgBIAEo'
+    'CVIDa2V5EhQKBXZhbHVlGAIgASgJUgV2YWx1ZToCOAFCDwoNdGFyZ2V0X2NoYW5nZQ==');
 
 @$core.Deprecated('Use listenResponseDescriptor instead')
 const ListenResponse$json = {
@@ -1021,6 +1318,15 @@ const ListCollectionIdsRequest$json = {
       '9': 0,
       '10': 'readTime'
     },
+    {
+      '1': 'request_options',
+      '3': 5,
+      '4': 1,
+      '5': 11,
+      '6': '.google.firestore.v1.RequestOptions',
+      '8': {},
+      '10': 'requestOptions'
+    },
   ],
   '8': [
     {'1': 'consistency_selector'},
@@ -1029,10 +1335,12 @@ const ListCollectionIdsRequest$json = {
 
 /// Descriptor for `ListCollectionIdsRequest`. Decode as a `google.protobuf.DescriptorProto`.
 final $typed_data.Uint8List listCollectionIdsRequestDescriptor = $convert.base64Decode(
-    'ChhMaXN0Q29sbGVjdGlvbklkc1JlcXVlc3QSGwoGcGFyZW50GAEgASgJQgPgQQJSBnBhcmVudB'
-    'IbCglwYWdlX3NpemUYAiABKAVSCHBhZ2VTaXplEh0KCnBhZ2VfdG9rZW4YAyABKAlSCXBhZ2VU'
-    'b2tlbhI5CglyZWFkX3RpbWUYBCABKAsyGi5nb29nbGUucHJvdG9idWYuVGltZXN0YW1wSABSCH'
-    'JlYWRUaW1lQhYKFGNvbnNpc3RlbmN5X3NlbGVjdG9y');
+    'ChhMaXN0Q29sbGVjdGlvbklkc1JlcXVlc3QSHAoGcGFyZW50GAEgASgJQgTiQQECUgZwYXJlbn'
+    'QSGwoJcGFnZV9zaXplGAIgASgFUghwYWdlU2l6ZRIdCgpwYWdlX3Rva2VuGAMgASgJUglwYWdl'
+    'VG9rZW4SOQoJcmVhZF90aW1lGAQgASgLMhouZ29vZ2xlLnByb3RvYnVmLlRpbWVzdGFtcEgAUg'
+    'hyZWFkVGltZRJSCg9yZXF1ZXN0X29wdGlvbnMYBSABKAsyIy5nb29nbGUuZmlyZXN0b3JlLnYx'
+    'LlJlcXVlc3RPcHRpb25zQgTiQQEBUg5yZXF1ZXN0T3B0aW9uc0IWChRjb25zaXN0ZW5jeV9zZW'
+    'xlY3Rvcg==');
 
 @$core.Deprecated('Use listCollectionIdsResponseDescriptor instead')
 const ListCollectionIdsResponse$json = {
@@ -1070,6 +1378,15 @@ const BatchWriteRequest$json = {
       '6': '.google.firestore.v1.BatchWriteRequest.LabelsEntry',
       '10': 'labels'
     },
+    {
+      '1': 'request_options',
+      '3': 4,
+      '4': 1,
+      '5': 11,
+      '6': '.google.firestore.v1.RequestOptions',
+      '8': {},
+      '10': 'requestOptions'
+    },
   ],
   '3': [BatchWriteRequest_LabelsEntry$json],
 };
@@ -1086,11 +1403,12 @@ const BatchWriteRequest_LabelsEntry$json = {
 
 /// Descriptor for `BatchWriteRequest`. Decode as a `google.protobuf.DescriptorProto`.
 final $typed_data.Uint8List batchWriteRequestDescriptor = $convert.base64Decode(
-    'ChFCYXRjaFdyaXRlUmVxdWVzdBIfCghkYXRhYmFzZRgBIAEoCUID4EECUghkYXRhYmFzZRIyCg'
-    'Z3cml0ZXMYAiADKAsyGi5nb29nbGUuZmlyZXN0b3JlLnYxLldyaXRlUgZ3cml0ZXMSSgoGbGFi'
-    'ZWxzGAMgAygLMjIuZ29vZ2xlLmZpcmVzdG9yZS52MS5CYXRjaFdyaXRlUmVxdWVzdC5MYWJlbH'
-    'NFbnRyeVIGbGFiZWxzGjkKC0xhYmVsc0VudHJ5EhAKA2tleRgBIAEoCVIDa2V5EhQKBXZhbHVl'
-    'GAIgASgJUgV2YWx1ZToCOAE=');
+    'ChFCYXRjaFdyaXRlUmVxdWVzdBIgCghkYXRhYmFzZRgBIAEoCUIE4kEBAlIIZGF0YWJhc2USMg'
+    'oGd3JpdGVzGAIgAygLMhouZ29vZ2xlLmZpcmVzdG9yZS52MS5Xcml0ZVIGd3JpdGVzEkoKBmxh'
+    'YmVscxgDIAMoCzIyLmdvb2dsZS5maXJlc3RvcmUudjEuQmF0Y2hXcml0ZVJlcXVlc3QuTGFiZW'
+    'xzRW50cnlSBmxhYmVscxJSCg9yZXF1ZXN0X29wdGlvbnMYBCABKAsyIy5nb29nbGUuZmlyZXN0'
+    'b3JlLnYxLlJlcXVlc3RPcHRpb25zQgTiQQEBUg5yZXF1ZXN0T3B0aW9ucxo5CgtMYWJlbHNFbn'
+    'RyeRIQCgNrZXkYASABKAlSA2tleRIUCgV2YWx1ZRgCIAEoCVIFdmFsdWU6AjgB');
 
 @$core.Deprecated('Use batchWriteResponseDescriptor instead')
 const BatchWriteResponse$json = {
