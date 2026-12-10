@@ -19,23 +19,29 @@ class _StrictListenService extends FirestoreServiceBase {
 
   @override
   Stream<ListenResponse> listen(
-      ServiceCall call, Stream<ListenRequest> request) async* {
+    ServiceCall call,
+    Stream<ListenRequest> request,
+  ) async* {
     await for (final listenRequest in request) {
       final prefix = call.clientMetadata?['google-cloud-resource-prefix'];
       for (final name in [listenRequest.database, prefix ?? '']) {
         seenDatabases.add(name);
         if (!_databaseName.hasMatch(name)) {
           throw GrpcError.invalidArgument(
-              'Database name "$name" has extra characters');
+            'Database name "$name" has extra characters',
+          );
         }
       }
       yield ListenResponse()
-        ..documentChange = (DocumentChange()
-          ..document = (fs.Document()
-            ..name = listenRequest.addTarget.hasDocuments()
-                ? listenRequest.addTarget.documents.documents.first
-                : '${listenRequest.addTarget.query.parent}/test/doc'
-            ..fields['field'] = (fs.Value()..stringValue = 'value')));
+        ..documentChange =
+            (DocumentChange()
+              ..document =
+                  (fs.Document()
+                    ..name =
+                        listenRequest.addTarget.hasDocuments()
+                            ? listenRequest.addTarget.documents.documents.first
+                            : '${listenRequest.addTarget.query.parent}/test/doc'
+                    ..fields['field'] = (fs.Value()..stringValue = 'value')));
     }
   }
 
@@ -50,8 +56,10 @@ void main() {
   setUp(() async {
     server = Server.create(services: [_StrictListenService()]);
     await server.serve(address: '127.0.0.1', port: 0);
-    firestore = Firestore('demo-firedart',
-        emulator: Emulator('127.0.0.1', server.port!));
+    firestore = Firestore(
+      'demo-firedart',
+      emulator: Emulator('127.0.0.1', server.port!),
+    );
   });
 
   tearDown(() async {

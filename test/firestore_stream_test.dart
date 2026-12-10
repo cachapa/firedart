@@ -35,8 +35,10 @@ void main() {
       expect((await _next(events, (d) => d != null))!['value'], 1);
 
       await reference.update({'value': 2});
-      expect((await _next(events, (d) => d != null && d['value'] == 2))!.id,
-          'doc');
+      expect(
+        (await _next(events, (d) => d != null && d['value'] == 2))!.id,
+        'doc',
+      );
 
       await reference.delete();
       expect(await _next(events, (d) => d == null), isNull);
@@ -83,25 +85,32 @@ void main() {
 
       await collection.document('a').update({'value': 10});
       documents = await _next(
-          events, (l) => l.any((d) => d.id == 'a' && d['value'] == 10));
+        events,
+        (l) => l.any((d) => d.id == 'a' && d['value'] == 10),
+      );
       expect(documents.length, 2);
 
       await events.cancel();
     });
 
-    test('drops deleted documents', () async {
-      final collection = firestore.collection('stream_delete');
-      await collection.document('a').set({'value': 1});
-      await collection.document('b').set({'value': 2});
-      final events = StreamIterator(collection.stream);
-      await _next(events, (l) => l.length == 2);
+    test(
+      'drops deleted documents',
+      () async {
+        final collection = firestore.collection('stream_delete');
+        await collection.document('a').set({'value': 1});
+        await collection.document('b').set({'value': 2});
+        final events = StreamIterator(collection.stream);
+        await _next(events, (l) => l.length == 2);
 
-      await collection.document('a').delete();
-      final documents = await _next(events, (l) => l.length == 1);
-      expect(documents.single.id, 'b');
+        await collection.document('a').delete();
+        final documents = await _next(events, (l) => l.length == 1);
+        expect(documents.single.id, 'b');
 
-      await events.cancel();
-    }, skip: 'Known bug (upstream #118): the emitted list keeps deleted documents');
+        await events.cancel();
+      },
+      skip:
+          'Known bug (upstream #118): the emitted list keeps deleted documents',
+    );
 
     test('emits existing documents to a late subscriber', () async {
       final collection = firestore.collection('stream_existing');
@@ -121,8 +130,13 @@ void main() {
 
     setUp(() async {
       proxy = await _SeverableProxy.start(
-          firestoreEmulator.host, firestoreEmulator.port);
-      proxied = Firestore(projectId, emulator: Emulator('127.0.0.1', proxy.port));
+        firestoreEmulator.host,
+        firestoreEmulator.port,
+      );
+      proxied = Firestore(
+        projectId,
+        emulator: Emulator('127.0.0.1', proxy.port),
+      );
     });
 
     tearDown(() async {
@@ -134,7 +148,9 @@ void main() {
       final reference = firestore.document('stream/reconnect');
       await reference.set({'value': 1});
 
-      final events = StreamIterator(proxied.document('stream/reconnect').stream);
+      final events = StreamIterator(
+        proxied.document('stream/reconnect').stream,
+      );
       expect((await _next(events, (d) => d != null))!['value'], 1);
 
       expect(proxy.openConnections, greaterThan(0));
@@ -142,8 +158,9 @@ void main() {
       await reference.update({'value': 2});
 
       expect(
-          (await _next(events, (d) => d != null && d['value'] == 2))!['value'],
-          2);
+        (await _next(events, (d) => d != null && d['value'] == 2))!['value'],
+        2,
+      );
       await events.cancel();
     });
 
@@ -151,7 +168,9 @@ void main() {
       final collection = firestore.collection('stream_reconnect');
       await collection.document('a').set({'value': 1});
 
-      final events = StreamIterator(proxied.collection('stream_reconnect').stream);
+      final events = StreamIterator(
+        proxied.collection('stream_reconnect').stream,
+      );
       await _next(events, (l) => l.length == 1);
 
       expect(proxy.openConnections, greaterThan(0));
@@ -178,8 +197,7 @@ class _SeverableProxy {
   }
 
   static Future<_SeverableProxy> start(String host, int port) async =>
-      _SeverableProxy._(
-          await ServerSocket.bind('127.0.0.1', 0), host, port);
+      _SeverableProxy._(await ServerSocket.bind('127.0.0.1', 0), host, port);
 
   int get port => _server.port;
 
@@ -187,11 +205,15 @@ class _SeverableProxy {
 
   Future<void> _forward(Socket client) async {
     final upstream = await Socket.connect(_targetHost, _targetPort);
-    _sockets..add(client)..add(upstream);
+    _sockets
+      ..add(client)
+      ..add(upstream);
     void drop() {
       client.destroy();
       upstream.destroy();
-      _sockets..remove(client)..remove(upstream);
+      _sockets
+        ..remove(client)
+        ..remove(upstream);
     }
 
     client.listen(upstream.add, onDone: drop, onError: (_) => drop());

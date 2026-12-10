@@ -15,13 +15,14 @@ class TokenProvider {
 
   final StreamController<bool> _signInStateStreamController;
 
-    final String _refreshUrl;
+  final String _refreshUrl;
 
   TokenProvider(this.client, this._tokenStore, {Emulator? emulator})
-      : _signInStateStreamController = StreamController<bool>(),
-        _refreshUrl = emulator == null
-            ? 'https://securetoken.googleapis.com/v1/token'
-            : 'http://${emulator.host}:${emulator.port}/securetoken.googleapis.com/v1/token';
+    : _signInStateStreamController = StreamController<bool>(),
+      _refreshUrl =
+          emulator == null
+              ? 'https://securetoken.googleapis.com/v1/token'
+              : 'http://${emulator.host}:${emulator.port}/securetoken.googleapis.com/v1/token';
 
   String? get userId => _tokenStore.userId;
 

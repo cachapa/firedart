@@ -10,13 +10,21 @@ class FirebaseAuth {
   /* Singleton interface */
   static FirebaseAuth? _instance;
 
-  static FirebaseAuth initialize(String apiKey, TokenStore tokenStore,
-      {http.Client? httpClient, Emulator? emulator}) {
+  static FirebaseAuth initialize(
+    String apiKey,
+    TokenStore tokenStore, {
+    http.Client? httpClient,
+    Emulator? emulator,
+  }) {
     if (initialized) {
       throw Exception('FirebaseAuth instance was already initialized');
     }
-    _instance = FirebaseAuth(apiKey, tokenStore,
-        httpClient: httpClient, emulator: emulator);
+    _instance = FirebaseAuth(
+      apiKey,
+      tokenStore,
+      httpClient: httpClient,
+      emulator: emulator,
+    );
     return _instance!;
   }
 
@@ -25,7 +33,8 @@ class FirebaseAuth {
   static FirebaseAuth get instance {
     if (!initialized) {
       throw Exception(
-          "FirebaseAuth hasn't been initialized. Please call FirebaseAuth.initialize() before using it.");
+        "FirebaseAuth hasn't been initialized. Please call FirebaseAuth.initialize() before using it.",
+      );
     }
     return _instance!;
   }
@@ -39,10 +48,13 @@ class FirebaseAuth {
   late AuthGateway _authGateway;
   late UserGateway _userGateway;
 
-    FirebaseAuth(this.apiKey, TokenStore tokenStore,
-      {http.Client? httpClient, Emulator? emulator})
-      : assert(apiKey.isNotEmpty),
-        httpClient = httpClient ?? http.Client() {
+  FirebaseAuth(
+    this.apiKey,
+    TokenStore tokenStore, {
+    http.Client? httpClient,
+    Emulator? emulator,
+  }) : assert(apiKey.isNotEmpty),
+       httpClient = httpClient ?? http.Client() {
     var keyClient = KeyClient(this.httpClient, apiKey);
     tokenProvider = TokenProvider(keyClient, tokenStore, emulator: emulator);
     _authGateway = AuthGateway(keyClient, tokenProvider, emulator: emulator);

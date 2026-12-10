@@ -12,8 +12,11 @@ Future main() async {
     await clearAuth();
     // Create the test account on a throwaway instance so that `auth`
     // starts signed out.
-    await FirebaseAuth(apiKey, VolatileStore(), emulator: authEmulator)
-        .signUp(email, password);
+    await FirebaseAuth(
+      apiKey,
+      VolatileStore(),
+      emulator: authEmulator,
+    ).signUp(email, password);
     tokenStore = VolatileStore();
     auth = FirebaseAuth(apiKey, tokenStore, emulator: authEmulator);
   });
@@ -61,17 +64,23 @@ Future main() async {
 
   test('Fail sign-in on invalid email', () async {
     await expectLater(
-        auth.signIn('bademail.com', 'bad_pass'), throwsA(isA<AuthException>()));
+      auth.signIn('bademail.com', 'bad_pass'),
+      throwsA(isA<AuthException>()),
+    );
   });
 
   test('Fail sign-in on email not found', () async {
-    await expectLater(auth.signIn('bad@email.com', 'bad_pass'),
-        throwsA(isA<AuthException>()));
+    await expectLater(
+      auth.signIn('bad@email.com', 'bad_pass'),
+      throwsA(isA<AuthException>()),
+    );
   });
 
   test('Fail sign-in on bad password', () async {
     await expectLater(
-        auth.signIn(email, 'bad_pass'), throwsA(isA<AuthException>()));
+      auth.signIn(email, 'bad_pass'),
+      throwsA(isA<AuthException>()),
+    );
   });
 
   test('Fail to get user while logged out', () async {
@@ -112,7 +121,9 @@ Future main() async {
     await auth.changePassword('changed-password');
     auth.signOut();
     await expectLater(
-        auth.signIn(email, password), throwsA(isA<AuthException>()));
+      auth.signIn(email, password),
+      throwsA(isA<AuthException>()),
+    );
     await auth.signIn(email, 'changed-password');
     expect(auth.isSignedIn, true);
   });
@@ -135,11 +146,12 @@ Future main() async {
   test('Emit signedIn events', () async {
     var stream = auth.signInState;
     var expect = expectLater(
-        stream,
-        emitsInOrder([
-          (isSignedIn) => isSignedIn == true,
-          (isSignedIn) => isSignedIn == false,
-        ]));
+      stream,
+      emitsInOrder([
+        (isSignedIn) => isSignedIn == true,
+        (isSignedIn) => isSignedIn == false,
+      ]),
+    );
     await auth.signIn(email, password);
     auth.signOut();
     await expect;

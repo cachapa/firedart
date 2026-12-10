@@ -8,8 +8,8 @@ import 'package:grpc/grpc.dart';
 
 import '../firedart.dart';
 
-typedef RequestAuthenticator = Future<void>? Function(
-    Map<String, String> metadata, String uri);
+typedef RequestAuthenticator =
+    Future<void>? Function(Map<String, String> metadata, String uri);
 
 class FirestoreGateway {
   final RequestAuthenticator? _authenticator;
@@ -28,26 +28,32 @@ class FirestoreGateway {
     String? databaseId,
     RequestAuthenticator? authenticator,
     Emulator? emulator,
-  })  : _authenticator = authenticator,
-        _databaseName =
-            'projects/$projectId/databases/${databaseId ?? '(default)'}',
-        database =
-            'projects/$projectId/databases/${databaseId ?? '(default)'}/documents',
-        _listenStreamCache = <String, _ListenStreamWrapper>{} {
+  }) : _authenticator = authenticator,
+       _databaseName =
+           'projects/$projectId/databases/${databaseId ?? '(default)'}',
+       database =
+           'projects/$projectId/databases/${databaseId ?? '(default)'}/documents',
+       _listenStreamCache = <String, _ListenStreamWrapper>{} {
     _setupClient(emulator: emulator);
   }
 
   Future<Page<Document>> getCollection(
-      String path, int pageSize, String nextPageToken) async {
-    var request = ListDocumentsRequest()
-      ..parent = path.substring(0, path.lastIndexOf('/'))
-      ..collectionId = path.substring(path.lastIndexOf('/') + 1)
-      ..pageSize = pageSize
-      ..pageToken = nextPageToken;
-    var response =
-        await _client.listDocuments(request).catchError(_handleError);
-    var documents =
-        response.documents.map((rawDocument) => Document(this, rawDocument));
+    String path,
+    int pageSize,
+    String nextPageToken,
+  ) async {
+    var request =
+        ListDocumentsRequest()
+          ..parent = path.substring(0, path.lastIndexOf('/'))
+          ..collectionId = path.substring(path.lastIndexOf('/') + 1)
+          ..pageSize = pageSize
+          ..pageToken = nextPageToken;
+    var response = await _client
+        .listDocuments(request)
+        .catchError(_handleError);
+    var documents = response.documents.map(
+      (rawDocument) => Document(this, rawDocument),
+    );
     return Page(documents, response.nextPageToken);
   }
 
@@ -56,41 +62,53 @@ class FirestoreGateway {
       return _mapCollectionStream(_listenStreamCache[path]!);
     }
 
-    var selector = StructuredQuery_CollectionSelector()
-      ..collectionId = path.substring(path.lastIndexOf('/') + 1);
+    var selector =
+        StructuredQuery_CollectionSelector()
+          ..collectionId = path.substring(path.lastIndexOf('/') + 1);
     var query = StructuredQuery()..from.add(selector);
-    final queryTarget = Target_QueryTarget()
-      ..parent = path.substring(0, path.lastIndexOf('/'))
-      ..structuredQuery = query;
+    final queryTarget =
+        Target_QueryTarget()
+          ..parent = path.substring(0, path.lastIndexOf('/'))
+          ..structuredQuery = query;
     final target = Target()..query = queryTarget;
-    final request = ListenRequest()
-      ..database = _databaseName
-      ..addTarget = target;
+    final request =
+        ListenRequest()
+          ..database = _databaseName
+          ..addTarget = target;
 
     _listenStreamCache[path] = _ListenStreamWrapper.create(
-        request,
-        (requestStream) => _client.listen(requestStream,
-            options: CallOptions(
-                metadata: {'google-cloud-resource-prefix': _databaseName})),
-        onDone: () => _listenStreamCache.remove(path));
+      request,
+      (requestStream) => _client.listen(
+        requestStream,
+        options: CallOptions(
+          metadata: {'google-cloud-resource-prefix': _databaseName},
+        ),
+      ),
+      onDone: () => _listenStreamCache.remove(path),
+    );
 
     return _mapCollectionStream(_listenStreamCache[path]!);
   }
 
   Future<Document> createDocument(
-      String path, String? documentId, fs.Document document) async {
+    String path,
+    String? documentId,
+    fs.Document document,
+  ) async {
     var split = path.split('/');
     var parent = split.sublist(0, split.length - 1).join('/');
     var collectionId = split.last;
 
-    var request = CreateDocumentRequest()
-      ..parent = parent
-      ..collectionId = collectionId
-      ..documentId = documentId ?? ''
-      ..document = document;
+    var request =
+        CreateDocumentRequest()
+          ..parent = parent
+          ..collectionId = collectionId
+          ..documentId = documentId ?? ''
+          ..document = document;
 
-    var response =
-        await _client.createDocument(request).catchError(_handleError);
+    var response = await _client
+        .createDocument(request)
+        .catchError(_handleError);
     return Document(this, response);
   }
 
@@ -102,7 +120,10 @@ class FirestoreGateway {
   }
 
   Future<void> updateDocument(
-      String path, fs.Document document, bool update) async {
+    String path,
+    fs.Document document,
+    bool update,
+  ) async {
     document.name = path;
 
     var request = UpdateDocumentRequest()..document = document;
@@ -127,25 +148,33 @@ class FirestoreGateway {
 
     final documentsTarget = Target_DocumentsTarget()..documents.add(path);
     final target = Target()..documents = documentsTarget;
-    final request = ListenRequest()
-      ..database = _databaseName
-      ..addTarget = target;
+    final request =
+        ListenRequest()
+          ..database = _databaseName
+          ..addTarget = target;
 
     _listenStreamCache[path] = _ListenStreamWrapper.create(
-        request,
-        (requestStream) => _client.listen(requestStream,
-            options: CallOptions(
-                metadata: {'google-cloud-resource-prefix': _databaseName})),
-        onDone: () => _listenStreamCache.remove(path));
+      request,
+      (requestStream) => _client.listen(
+        requestStream,
+        options: CallOptions(
+          metadata: {'google-cloud-resource-prefix': _databaseName},
+        ),
+      ),
+      onDone: () => _listenStreamCache.remove(path),
+    );
 
     return _mapDocumentStream(_listenStreamCache[path]!.stream);
   }
 
   Future<List<Document>> runQuery(
-      StructuredQuery structuredQuery, String fullPath) async {
-    final runQuery = RunQueryRequest()
-      ..structuredQuery = structuredQuery
-      ..parent = fullPath.substring(0, fullPath.lastIndexOf('/'));
+    StructuredQuery structuredQuery,
+    String fullPath,
+  ) async {
+    final runQuery =
+        RunQueryRequest()
+          ..structuredQuery = structuredQuery
+          ..parent = fullPath.substring(0, fullPath.lastIndexOf('/'));
     final response = _client.runQuery(runQuery);
     return await response
         .where((event) => event.hasDocument())
@@ -160,26 +189,25 @@ class FirestoreGateway {
   }
 
   void _setupClient({Emulator? emulator}) {
-    final callOptions = _authenticator != null
-        ? CallOptions(providers: [_authenticator])
-        : null;
+    final callOptions =
+        _authenticator != null
+            ? CallOptions(providers: [_authenticator])
+            : null;
     _listenStreamCache.clear();
-    _channel = emulator == null
-        ? ClientChannel(
-            'firestore.googleapis.com',
-            options: ChannelOptions(),
-          )
-        : ClientChannel(
-            emulator.host,
-            port: emulator.port,
-            options: ChannelOptions(
-              credentials: ChannelCredentials.insecure(),
-            ),
-          );
-    _client = FirestoreClient(
-      _channel,
-      options: callOptions,
-    );
+    _channel =
+        emulator == null
+            ? ClientChannel(
+              'firestore.googleapis.com',
+              options: ChannelOptions(),
+            )
+            : ClientChannel(
+              emulator.host,
+              port: emulator.port,
+              options: ChannelOptions(
+                credentials: ChannelCredentials.insecure(),
+              ),
+            );
+    _client = FirestoreClient(_channel, options: callOptions);
   }
 
   void _handleError(e) {
@@ -198,34 +226,46 @@ class FirestoreGateway {
   }
 
   Stream<List<Document>> _mapCollectionStream(
-      _ListenStreamWrapper listenRequestStream) {
+    _ListenStreamWrapper listenRequestStream,
+  ) {
     return listenRequestStream.stream
-        .where((response) =>
-            response.hasDocumentChange() ||
-            response.hasDocumentRemove() ||
-            response.hasDocumentDelete())
+        .where(
+          (response) =>
+              response.hasDocumentChange() ||
+              response.hasDocumentRemove() ||
+              response.hasDocumentDelete(),
+        )
         .map((response) {
-      if (response.hasDocumentChange()) {
-        listenRequestStream.documentMap[response.documentChange.document.name] =
-            Document(this, response.documentChange.document);
-      } else {
-        listenRequestStream.documentMap
-            .remove(response.documentDelete.document);
-      }
-      return listenRequestStream.documentMap.values.toList();
-    });
+          if (response.hasDocumentChange()) {
+            listenRequestStream.documentMap[response
+                .documentChange
+                .document
+                .name] = Document(this, response.documentChange.document);
+          } else {
+            listenRequestStream.documentMap.remove(
+              response.documentDelete.document,
+            );
+          }
+          return listenRequestStream.documentMap.values.toList();
+        });
   }
 
   Stream<Document?> _mapDocumentStream(
-      Stream<ListenResponse> listenRequestStream) {
+    Stream<ListenResponse> listenRequestStream,
+  ) {
     return listenRequestStream
-        .where((response) =>
-            response.hasDocumentChange() ||
-            response.hasDocumentRemove() ||
-            response.hasDocumentDelete())
-        .map((response) => response.hasDocumentChange()
-            ? Document(this, response.documentChange.document)
-            : null);
+        .where(
+          (response) =>
+              response.hasDocumentChange() ||
+              response.hasDocumentRemove() ||
+              response.hasDocumentDelete(),
+        )
+        .map(
+          (response) =>
+              response.hasDocumentChange()
+                  ? Document(this, response.documentChange.document)
+                  : null,
+        );
   }
 }
 
@@ -238,7 +278,7 @@ class _ListenStreamWrapper {
   final _errors = <_ErrorAndStackTrace>[];
   final ListenRequest _listenRequest;
   final Stream<ListenResponse> Function(Stream<ListenRequest>)
-      responseStreamFactory;
+  responseStreamFactory;
   late StreamSubscription<ListenResponse>? _responseStreamSubscription;
   late StreamController<ListenRequest> _listenRequestStreamController;
   late StreamController<ListenResponse> _listenResponseStreamController;
@@ -248,11 +288,15 @@ class _ListenStreamWrapper {
 
   Map<String, Document> get documentMap => _documentMap;
 
-  _ListenStreamWrapper.create(this._listenRequest, this.responseStreamFactory,
-      {required this.onDone}) {
+  _ListenStreamWrapper.create(
+    this._listenRequest,
+    this.responseStreamFactory, {
+    required this.onDone,
+  }) {
     _documentMap = <String, Document>{};
-    _listenResponseStreamController =
-        StreamController<ListenResponse>.broadcast(
+    _listenResponseStreamController = StreamController<
+      ListenResponse
+    >.broadcast(
       onListen: () {
         // Only when the response stream is listened to, we start the request stream.
         _retry();

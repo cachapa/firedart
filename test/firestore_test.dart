@@ -17,8 +17,11 @@ Future main() async {
     var tokenStore = VolatileStore();
     var auth = FirebaseAuth(apiKey, tokenStore, emulator: authEmulator);
     final authenticator = TokenAuthenticator.from(auth)?.authenticate;
-    var firestore = Firestore(projectId,
-        authenticator: authenticator, emulator: firestoreEmulator);
+    var firestore = Firestore(
+      projectId,
+      authenticator: authenticator,
+      emulator: firestoreEmulator,
+    );
 
     setUpAll(() async {
       await auth.signUp(email, password);
@@ -51,8 +54,11 @@ Future main() async {
     var tokenStore = VolatileStore();
     var auth = FirebaseAuth(apiKey, tokenStore, emulator: authEmulator);
     final authenticator = TokenAuthenticator.from(auth)?.authenticate;
-    var firestore = Firestore(projectId,
-        authenticator: authenticator, emulator: firestoreEmulator);
+    var firestore = Firestore(
+      projectId,
+      authenticator: authenticator,
+      emulator: firestoreEmulator,
+    );
 
     setUpAll(() async {
       await auth.signInWithCustomToken(createCustomToken('test'));
@@ -70,8 +76,11 @@ Future main() async {
   // credentials. The live variant is in test/live/.
   group('ApplicationDefaultAuthenticator (emulator)', () {
     final auth = ApplicationDefaultAuthenticator(useEmulator: true);
-    var firestore = Firestore(projectId,
-        authenticator: auth.authenticate, emulator: firestoreEmulator);
+    var firestore = Firestore(
+      projectId,
+      authenticator: auth.authenticate,
+      emulator: firestoreEmulator,
+    );
 
     tearDownAll(() => firestore.close());
 
@@ -117,35 +126,45 @@ void runTests(Firestore firestore) {
     var documents = await reference.get(pageSize: 1);
     var first = documents[0];
     documents = await reference.get(
-        pageSize: 1, nextPageToken: documents.nextPageToken);
+      pageSize: 1,
+      nextPageToken: documents.nextPageToken,
+    );
     var second = documents[0];
     expect(first.id, isNot(second.id));
   });
 
   test('Simple query', () async {
     await firestore.document('test/query').set({'test_field': 'test_value'});
-    var query = await firestore
-        .collection('test')
-        .where('test_field', isEqualTo: 'test_value')
-        .get();
+    var query =
+        await firestore
+            .collection('test')
+            .where('test_field', isEqualTo: 'test_value')
+            .get();
     expect(query.isNotEmpty, true);
   });
 
   test('Timestamp query', () async {
     await firestore.document('test/query').set({'test_field': DateTime.now()});
-    var query = await firestore
-        .collection('test')
-        .where('test_field', isLessThan: DateTime.now())
-        .get();
+    var query =
+        await firestore
+            .collection('test')
+            .where('test_field', isLessThan: DateTime.now())
+            .get();
     expect(query.isNotEmpty, true);
   });
 
   test('Multiple query parameters', () async {
     await firestore.document('test/query').set({'test_field': 42});
-    var query = await firestore
-        .collection('test')
-        .where('test_field', isEqualTo: 42, isGreaterThan: 41, isLessThan: 43)
-        .get();
+    var query =
+        await firestore
+            .collection('test')
+            .where(
+              'test_field',
+              isEqualTo: 42,
+              isGreaterThan: 41,
+              isLessThan: 43,
+            )
+            .get();
     expect(query.isNotEmpty, true);
   });
 
@@ -224,26 +243,28 @@ void runTests(Firestore firestore) {
     await reference.document('q1').set({'rank': 3});
     await reference.document('q2').set({'rank': 1});
     await reference.document('q3').set({'rank': 2});
-    var query = await reference
-        .where('rank', isGreaterThan: 0)
-        .orderBy('rank', descending: true)
-        .limit(2)
-        .get();
+    var query =
+        await reference
+            .where('rank', isGreaterThan: 0)
+            .orderBy('rank', descending: true)
+            .limit(2)
+            .get();
     expect(query.map((doc) => doc.id), ['q1', 'q3']);
   });
 
   test('Query without matches', () async {
-    var query = await firestore
-        .collection('test')
-        .where('field', isEqualTo: 'no such value')
-        .get();
+    var query =
+        await firestore
+            .collection('test')
+            .where('field', isEqualTo: 'no such value')
+            .get();
     expect(query, isEmpty);
   });
 
   test('Array contains query', () async {
     var reference = firestore.collection('test');
     await reference.document('tags').set({
-      'tags': ['a', 'b']
+      'tags': ['a', 'b'],
     });
     var query = await reference.where('tags', arrayContains: 'b').get();
     expect(query.map((doc) => doc.id), ['tags']);
@@ -258,9 +279,11 @@ void runTests(Firestore firestore) {
 
   test('Get missing document', () async {
     await expectLater(
-        firestore.document('test/missing').get(),
-        throwsA(isA<GrpcError>()
-            .having((e) => e.code, 'code', StatusCode.notFound)));
+      firestore.document('test/missing').get(),
+      throwsA(
+        isA<GrpcError>().having((e) => e.code, 'code', StatusCode.notFound),
+      ),
+    );
   });
 
   test('Document field types', () async {

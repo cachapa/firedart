@@ -7,20 +7,23 @@ import 'package:firedart/emulator.dart';
 class UserGateway {
   final UserClient _client;
 
-    final String _baseUrl;
+  final String _baseUrl;
 
-  UserGateway(KeyClient client, TokenProvider tokenProvider,
-      {Emulator? emulator})
-      : _client = UserClient(client, tokenProvider),
-        _baseUrl = emulator == null
-            ? 'https://identitytoolkit.googleapis.com'
-            : 'http://${emulator.host}:${emulator.port}/identitytoolkit.googleapis.com';
+  UserGateway(
+    KeyClient client,
+    TokenProvider tokenProvider, {
+    Emulator? emulator,
+  }) : _client = UserClient(client, tokenProvider),
+       _baseUrl =
+           emulator == null
+               ? 'https://identitytoolkit.googleapis.com'
+               : 'http://${emulator.host}:${emulator.port}/identitytoolkit.googleapis.com';
 
   Future<void> requestEmailVerification({String? langCode}) => _post(
-        'sendOobCode',
-        {'requestType': 'VERIFY_EMAIL'},
-        headers: {if (langCode != null) 'X-Firebase-Locale': langCode},
-      );
+    'sendOobCode',
+    {'requestType': 'VERIFY_EMAIL'},
+    headers: {if (langCode != null) 'X-Firebase-Locale': langCode},
+  );
 
   Future<User> getUser() async {
     var map = await _post('lookup', {});
@@ -28,9 +31,7 @@ class UserGateway {
   }
 
   Future<void> changePassword(String password) async {
-    await _post('update', {
-      'password': password,
-    });
+    await _post('update', {'password': password});
   }
 
   Future<void> updateProfile(String? displayName, String? photoUrl) async {
@@ -45,8 +46,11 @@ class UserGateway {
     await _post('delete', {});
   }
 
-  Future<Map<String, dynamic>> _post<T>(String method, Map<String, String> body,
-      {Map<String, String>? headers}) async {
+  Future<Map<String, dynamic>> _post<T>(
+    String method,
+    Map<String, String> body, {
+    Map<String, String>? headers,
+  }) async {
     var requestUrl = '$_baseUrl/v1/accounts:$method';
 
     var response = await _client.post(
@@ -67,19 +71,19 @@ class User {
   final bool? emailVerified;
 
   User.fromMap(Map<String, dynamic> map)
-      : id = map['localId'],
-        displayName = map['displayName'],
-        photoUrl = map['photoUrl'],
-        email = map['email'],
-        emailVerified = map['emailVerified'];
+    : id = map['localId'],
+      displayName = map['displayName'],
+      photoUrl = map['photoUrl'],
+      email = map['email'],
+      emailVerified = map['emailVerified'];
 
   Map<String, dynamic> toMap() => {
-        'localId': id,
-        'displayName': displayName,
-        'photoUrl': photoUrl,
-        'email': email,
-        'emailVerified': emailVerified,
-      };
+    'localId': id,
+    'displayName': displayName,
+    'photoUrl': photoUrl,
+    'email': email,
+    'emailVerified': emailVerified,
+  };
 
   @override
   String toString() => toMap().toString();

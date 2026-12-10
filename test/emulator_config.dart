@@ -26,20 +26,28 @@ final authEmulator = _fromEnv('FIREBASE_AUTH_EMULATOR_HOST', '127.0.0.1:9099');
 Future<void> _delete(Uri url) async {
   final response = await http.delete(url);
   if (response.statusCode != 200) {
-    throw StateError('DELETE $url failed: ${response.statusCode} '
-        '${response.body}');
+    throw StateError(
+      'DELETE $url failed: ${response.statusCode} '
+      '${response.body}',
+    );
   }
 }
 
 /// Removes all documents from the Firestore emulator.
-Future<void> clearFirestore() => _delete(Uri.parse(
+Future<void> clearFirestore() => _delete(
+  Uri.parse(
     'http://${firestoreEmulator.host}:${firestoreEmulator.port}'
-    '/emulator/v1/projects/$projectId/databases/(default)/documents'));
+    '/emulator/v1/projects/$projectId/databases/(default)/documents',
+  ),
+);
 
 /// Removes all accounts from the Auth emulator.
-Future<void> clearAuth() => _delete(Uri.parse(
+Future<void> clearAuth() => _delete(
+  Uri.parse(
     'http://${authEmulator.host}:${authEmulator.port}'
-    '/emulator/v1/projects/$projectId/accounts'));
+    '/emulator/v1/projects/$projectId/accounts',
+  ),
+);
 
 /// The Auth emulator accepts unsigned custom tokens (alg "none").
 String createCustomToken(String uid) {
@@ -52,7 +60,8 @@ String createCustomToken(String uid) {
   final payload = encode({
     'iss': serviceAccount,
     'sub': serviceAccount,
-    'aud': 'https://identitytoolkit.googleapis.com/'
+    'aud':
+        'https://identitytoolkit.googleapis.com/'
         'google.identity.identitytoolkit.v1.IdentityToolkit',
     'iat': now,
     'exp': now + 3600,
