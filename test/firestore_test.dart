@@ -1,23 +1,32 @@
 import 'dart:convert';
-import 'dart:io';
 
 import 'package:firedart/firedart.dart';
 import 'package:firedart/firestore/application_default_authenticator.dart';
 import 'package:firedart/firestore/token_authenticator.dart';
+import 'package:grpc/grpc.dart' show StatusCode;
 import 'package:test/test.dart';
 
-import 'firebase_auth_test.dart';
-import 'test_config.dart';
+import 'emulator_config.dart';
 
 Future main() async {
+  setUpAll(() async {
+    await clearAuth();
+  });
+
   group('FirebaseAuth', () {
     var tokenStore = VolatileStore();
-    var auth = FirebaseAuth(apiKey, tokenStore);
+    var auth = FirebaseAuth(apiKey, tokenStore, emulator: authEmulator);
     final authenticator = TokenAuthenticator.from(auth)?.authenticate;
-    var firestore = Firestore(projectId, authenticator: authenticator);
+    var firestore = Firestore(projectId,
+        authenticator: authenticator, emulator: firestoreEmulator);
 
     setUpAll(() async {
-      await auth.signIn(email, password);
+      await auth.signUp(email, password);
+    });
+
+    tearDownAll(() {
+      firestore.close();
+      auth.close();
     });
 
     runTests(firestore);
@@ -40,33 +49,43 @@ Future main() async {
 
   group('Custom token', () {
     var tokenStore = VolatileStore();
-    var auth = FirebaseAuth(apiKey, tokenStore);
+    var auth = FirebaseAuth(apiKey, tokenStore, emulator: authEmulator);
     final authenticator = TokenAuthenticator.from(auth)?.authenticate;
-    var firestore = Firestore(projectId, authenticator: authenticator);
+    var firestore = Firestore(projectId,
+        authenticator: authenticator, emulator: firestoreEmulator);
 
     setUpAll(() async {
-      final token = await createCustomToken();
-      await auth.signInWithCustomToken(token);
+      await auth.signInWithCustomToken(createCustomToken('test'));
+    });
+
+    tearDownAll(() {
+      firestore.close();
+      auth.close();
     });
 
     runTests(firestore);
   });
 
-  group('ApplicationDefaultAuthenticator', () {
-    assert(
-      Platform.environment.containsKey('GOOGLE_APPLICATION_CREDENTIALS'),
-      'GOOGLE_APPLICATION_CREDENTIALS environment variable must be set. '
-      'See the docs: https://cloud.google.com/docs/authentication/application-default-credentials#GAC',
-    );
+  // With useEmulator the authenticator sends "Bearer owner" and needs no
+  // credentials. The live variant is in test/live/.
+  group('ApplicationDefaultAuthenticator (emulator)', () {
+    final auth = ApplicationDefaultAuthenticator(useEmulator: true);
+    var firestore = Firestore(projectId,
+        authenticator: auth.authenticate, emulator: firestoreEmulator);
 
-    final auth = ApplicationDefaultAuthenticator(useEmulator: false);
-    var firestore = Firestore(projectId, authenticator: auth.authenticate);
+    tearDownAll(() => firestore.close());
 
     runTests(firestore);
   });
 }
 
 void runTests(Firestore firestore) {
+  setUp(() async {
+    await clearFirestore();
+    await firestore.document('test/seed1').set({'field': 'seed'});
+    await firestore.document('test/seed2').set({'field': 'seed'});
+  });
+
   test('Create reference', () async {
     // Ensure document exists
     var reference = firestore.document('test/reference');
@@ -200,25 +219,48 @@ void runTests(Firestore firestore) {
     await reference.delete();
   });
 
-  // test('Stream document changes', () async {
-  //   var reference = firestore.document('test/subscribe');
-  //
-  //   // Firestore may send empty events on subscription because we're reusing the
-  //   // document path.
-  //   expect(reference.stream.where((doc) => doc != null),
-  //       emits((document) => document['field'] == 'test'));
-  //
-  //   await reference.set({'field': 'test'});
-  //   await reference.delete();
-  // });
-
-  test('Stream collection changes', () async {
+  test('Order and limit query', () async {
     var reference = firestore.collection('test');
+    await reference.document('q1').set({'rank': 3});
+    await reference.document('q2').set({'rank': 1});
+    await reference.document('q3').set({'rank': 2});
+    var query = await reference
+        .where('rank', isGreaterThan: 0)
+        .orderBy('rank', descending: true)
+        .limit(2)
+        .get();
+    expect(query.map((doc) => doc.id), ['q1', 'q3']);
+  });
 
-    var document = await reference.add({'field': 'test'});
-    expect(reference.stream,
-        emits((List<Document> documents) => documents.isNotEmpty));
-    await document.reference.delete();
+  test('Query without matches', () async {
+    var query = await firestore
+        .collection('test')
+        .where('field', isEqualTo: 'no such value')
+        .get();
+    expect(query, isEmpty);
+  });
+
+  test('Array contains query', () async {
+    var reference = firestore.collection('test');
+    await reference.document('tags').set({
+      'tags': ['a', 'b']
+    });
+    var query = await reference.where('tags', arrayContains: 'b').get();
+    expect(query.map((doc) => doc.id), ['tags']);
+  });
+
+  test('Create document with an id', () async {
+    var reference = firestore.collection('test').document('created');
+    var document = await reference.create({'field': 'test'});
+    expect(document.id, 'created');
+    expect((await reference.get())['field'], 'test');
+  });
+
+  test('Get missing document', () async {
+    await expectLater(
+        firestore.document('test/missing').get(),
+        throwsA(isA<GrpcError>()
+            .having((e) => e.code, 'code', StatusCode.notFound)));
   });
 
   test('Document field types', () async {

@@ -2,7 +2,9 @@
 - Update to grpc 5 and protobuf 6 (requires Dart SDK 3.7+)
 - Regenerate Firestore RPC stubs from current googleapis protos using protoc_plugin 25.1.0
 - Use well-known types from package:protobuf instead of bundled copies
-- Update dev dependency firebase_admin to ^0.5.0
+- Add Firebase Auth emulator support via `emulator:` on `FirebaseAuth` (#123); auth requests are now sent as JSON
+- Fix Firestore Listen requests failing with `Database name ... has extra characters` (#121)
+- Tests run against the Firebase emulators (`tool/test.sh`); drop dev dependency firebase_admin
 ## 0.9.8
 - Add retry functionality to Firestore streams (fum36205)
 - Regenerate RPC stubs (fum36205)

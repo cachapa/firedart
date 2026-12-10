@@ -16,5 +16,3 @@ dev_dependencies:
   lints: any
   test: any
 
-  # Create custom auth token for testing
-  firebase_admin: ^0.5.0
