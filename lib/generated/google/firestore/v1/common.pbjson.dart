@@ -1,13 +1,15 @@
+// This is a generated file - do not edit.
 //
-//  Generated code. Do not modify.
-//  source: google/firestore/v1/common.proto
-//
-// @dart = 2.12
+// Generated from google/firestore/v1/common.proto.
+
+// @dart = 3.3
 
 // ignore_for_file: annotate_overrides, camel_case_types, comment_references
-// ignore_for_file: constant_identifier_names, library_prefixes
-// ignore_for_file: non_constant_identifier_names, prefer_final_fields
-// ignore_for_file: unnecessary_import, unnecessary_this, unused_import
+// ignore_for_file: constant_identifier_names
+// ignore_for_file: curly_braces_in_flow_control_structures
+// ignore_for_file: deprecated_member_use_from_same_package, library_prefixes
+// ignore_for_file: non_constant_identifier_names, prefer_relative_imports
+// ignore_for_file: unused_import
 
 import 'dart:convert' as $convert;
 import 'dart:core' as $core;
@@ -75,6 +77,7 @@ const TransactionOptions$json = {
     },
   ],
   '3': [TransactionOptions_ReadWrite$json, TransactionOptions_ReadOnly$json],
+  '4': [TransactionOptions_ConcurrencyMode$json],
   '8': [
     {'1': 'mode'},
   ],
@@ -90,6 +93,15 @@ const TransactionOptions_ReadWrite$json = {
       '4': 1,
       '5': 12,
       '10': 'retryTransaction'
+    },
+    {
+      '1': 'concurrency_mode',
+      '3': 2,
+      '4': 1,
+      '5': 14,
+      '6': '.google.firestore.v1.TransactionOptions.ConcurrencyMode',
+      '8': {},
+      '10': 'concurrencyMode'
     },
   ],
 };
@@ -113,12 +125,38 @@ const TransactionOptions_ReadOnly$json = {
   ],
 };
 
+@$core.Deprecated('Use transactionOptionsDescriptor instead')
+const TransactionOptions_ConcurrencyMode$json = {
+  '1': 'ConcurrencyMode',
+  '2': [
+    {'1': 'CONCURRENCY_MODE_UNSPECIFIED', '2': 0},
+    {'1': 'OPTIMISTIC', '2': 1},
+    {'1': 'PESSIMISTIC', '2': 2},
+  ],
+};
+
 /// Descriptor for `TransactionOptions`. Decode as a `google.protobuf.DescriptorProto`.
 final $typed_data.Uint8List transactionOptionsDescriptor = $convert.base64Decode(
     'ChJUcmFuc2FjdGlvbk9wdGlvbnMSTwoJcmVhZF9vbmx5GAIgASgLMjAuZ29vZ2xlLmZpcmVzdG'
     '9yZS52MS5UcmFuc2FjdGlvbk9wdGlvbnMuUmVhZE9ubHlIAFIIcmVhZE9ubHkSUgoKcmVhZF93'
     'cml0ZRgDIAEoCzIxLmdvb2dsZS5maXJlc3RvcmUudjEuVHJhbnNhY3Rpb25PcHRpb25zLlJlYW'
-    'RXcml0ZUgAUglyZWFkV3JpdGUaOAoJUmVhZFdyaXRlEisKEXJldHJ5X3RyYW5zYWN0aW9uGAEg'
-    'ASgMUhByZXRyeVRyYW5zYWN0aW9uGl0KCFJlYWRPbmx5EjkKCXJlYWRfdGltZRgCIAEoCzIaLm'
-    'dvb2dsZS5wcm90b2J1Zi5UaW1lc3RhbXBIAFIIcmVhZFRpbWVCFgoUY29uc2lzdGVuY3lfc2Vs'
-    'ZWN0b3JCBgoEbW9kZQ==');
+    'RXcml0ZUgAUglyZWFkV3JpdGUaogEKCVJlYWRXcml0ZRIrChFyZXRyeV90cmFuc2FjdGlvbhgB'
+    'IAEoDFIQcmV0cnlUcmFuc2FjdGlvbhJoChBjb25jdXJyZW5jeV9tb2RlGAIgASgOMjcuZ29vZ2'
+    'xlLmZpcmVzdG9yZS52MS5UcmFuc2FjdGlvbk9wdGlvbnMuQ29uY3VycmVuY3lNb2RlQgTiQQEB'
+    'Ug9jb25jdXJyZW5jeU1vZGUaXQoIUmVhZE9ubHkSOQoJcmVhZF90aW1lGAIgASgLMhouZ29vZ2'
+    'xlLnByb3RvYnVmLlRpbWVzdGFtcEgAUghyZWFkVGltZUIWChRjb25zaXN0ZW5jeV9zZWxlY3Rv'
+    'ciJUCg9Db25jdXJyZW5jeU1vZGUSIAocQ09OQ1VSUkVOQ1lfTU9ERV9VTlNQRUNJRklFRBAAEg'
+    '4KCk9QVElNSVNUSUMQARIPCgtQRVNTSU1JU1RJQxACQgYKBG1vZGU=');
+
+@$core.Deprecated('Use requestOptionsDescriptor instead')
+const RequestOptions$json = {
+  '1': 'RequestOptions',
+  '2': [
+    {'1': 'request_tags', '3': 1, '4': 3, '5': 9, '8': {}, '10': 'requestTags'},
+  ],
+};
+
+/// Descriptor for `RequestOptions`. Decode as a `google.protobuf.DescriptorProto`.
+final $typed_data.Uint8List requestOptionsDescriptor = $convert.base64Decode(
+    'Cg5SZXF1ZXN0T3B0aW9ucxInCgxyZXF1ZXN0X3RhZ3MYASADKAlCBOJBAQFSC3JlcXVlc3RUYW'
+    'dz');
